@@ -1,0 +1,7 @@
+HSPLdownshark/app/**->**(**)**
+HSPLdownshark/engine/DownloadManager**->**(**)**
+Ldownshark/app/**;
+HSPLandroidx/compose/animation/**->**(**)**
+HSPLandroidx/compose/foundation/pager/**->**(**)**
+HSPLandroidx/compose/foundation/lazy/**->**(**)**
+HSPLandroidx/compose/material3/**->**(**)**
