@@ -7,6 +7,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
+### Added
+
+- **Real ad blocker.** It now works with full filter lists (EasyList, EasyPrivacy, uBlock and AdGuard) that come with the app and update themselves. Before, it only knew about 30 ad companies.
+- **Hidden ad boxes.** Empty ad spaces, banners and "sponsored" boxes disappear from pages.
+- **Ad pop-ups and redirects.** Tabs that open when you tap something else are blocked, and the app asks when it is not sure.
+- **Sites that detect ad blockers** get harmless replacements for the blocked files, so more of them keep working.
+- **Direct links.** Tracking links lead straight to the real page.
+
+### Fixed
+
+- **AdsBypasser** works on sites that ask another site for the link, such as adshnk, and the script now updates itself.
+
 ## [1.5.1] - 2026-12-29
 
 ### Changed
