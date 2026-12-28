@@ -7,6 +7,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- **Size of streams.** The list of found videos, the download editor and the download list show about how large a stream is. The editor shows it for every quality.
+
+### Changed
+
+- **New app icon.** A modern purple icon that fills its whole shape, without the white edge. The notification icon matches it.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added
