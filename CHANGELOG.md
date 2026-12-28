@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-29
+
+### Changed
+
+- **Icons in the ⋮ menus.** Every item now has a matching icon, like in the left panel.
+
 ## [1.5.0] - 2026-12-29
 
 ### Added
