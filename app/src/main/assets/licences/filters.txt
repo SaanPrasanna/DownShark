@@ -1,0 +1,6 @@
+uBlock Origin helper scripts and replacement files: Copyright (C) 2014-present Raymond Hill. https://github.com/gorhill/uBlock
+uBlock filters: the uBlock Origin contributors. https://github.com/uBlockOrigin/uAssets
+AdGuard Mobile Ads filter: AdGuard Software Ltd. https://github.com/AdguardTeam/AdguardFilters
+EasyList and EasyPrivacy: The EasyList authors. https://easylist.to/ (also available under CC BY-SA 3.0)
+
+They are used under the GNU General Public License, version 3. Its text is the first one on this page.
