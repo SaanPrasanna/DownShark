@@ -7,6 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
+### Added
+
+- **Extension list.** In the download window, choose the file extension from a list or type your own.
+
+### Changed
+
+- **Faster downloads.** Every part now has its own connection to the server; before, many servers put all parts into one. The end of a file is shared between more connections, and new downloads use 16 parts instead of 8 unless you chose a number.
+- **Full speed with the screen off.** Wi-Fi is kept out of its power saving mode while downloading.
+- **AdsBypasser** is now called by its name in the browser menu and under Ad blocker in Settings.
+- **Open source licence.** DownShark is now under the GNU General Public License, version 3. The About page shows the licence and those of the libraries the app uses.
+
 ## [1.4.0] - 2026-12-28
 
 ### Added
