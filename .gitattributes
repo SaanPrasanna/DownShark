@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+app/src/main/assets/adblock/lists/** linguist-vendored
+app/src/main/assets/adblock/replacements/** linguist-vendored
+app/src/main/assets/adblock/scriptlets.js linguist-vendored
+app/src/main/assets/adsbypasser/** linguist-vendored
