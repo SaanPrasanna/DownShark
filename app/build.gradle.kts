@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "downshark.app"
     compileSdk = 36
-    defaultConfig { applicationId = "downshark.app"; minSdk = 29; targetSdk = 34; versionCode = 3; versionName = "1.2.0" }
+    defaultConfig { applicationId = "downshark.app"; minSdk = 29; targetSdk = 34; versionCode = 4; versionName = "1.3.0" }
     buildTypes {
         release {
             isMinifyEnabled = true

@@ -7,6 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
+### Added
+
+- **Colour for each state.** Finished downloads are green, paused ones orange and failed ones red, so the list can be read at a glance.
+- **Smooth movement.** Screens fade into each other, progress glides, rows slide to their new place, and buttons give way under the finger. Turning animations off in the phone's settings turns these off too.
+
+### Changed
+
+- **New colours.** Deep blue on soft white, and gold on charcoal in the dark. Purple and the other colours are still in Settings under General settings, Colour.
+- **App icon.** A gold arrow on charcoal, to match the new colours.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added
