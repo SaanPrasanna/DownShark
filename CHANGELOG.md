@@ -7,6 +7,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-28
+
+### Added
+
+- **Skip waiting pages.** On link shorteners and file and image hosts known to AdsBypasser, the browser goes on to the real page by itself. Turn it on or off in the browser menu, or in Settings under Ad blocker.
+- **About page.** Shows who made the app, its version, and what changed in every version. Open it from the menu on the downloads screen.
+
+### Changed
+
+- **Google by default.** Google is the search engine and the home page unless you chose another one.
+- **Smoother transitions.** Changing screens, opening the browser and the + menu no longer hold up the animation.
+
+### Fixed
+
+- **Your own file extension.** The extension typed in the download window is now kept for video streams too. It names the file; it does not convert the video.
+- **Tapping the address.** One tap selects the whole address, so you can type a new one at once. Leaving the field without going anywhere puts the address back.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added
