@@ -7,6 +7,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
+### Added
+
+- **Refresh an expired link.** Open the page again from the download's menu, start the download there, and the old one continues where it stopped.
+- **Redownload.** Download the same file again as a new entry.
+- **Add to scheduler.** Pick a date and time for a download from its menu.
+- **Skip the download editor.** A setting that starts downloads at once.
+- **Remove finished downloads by themselves.** A setting that clears them from the list and keeps the files.
+- **More in the browser menu.** Reader mode, page source, print, save page, add to home screen, and clear the data of one website.
+- **Search in settings.** Type a word to see only the matching settings.
+
+### Changed
+
+- **New layout.** The app opens on the downloads, with tabs, a side drawer, a + button and menus that are quick to reach. Browser tabs open from the left and bookmarks from the right.
+- **Settings in pages.** Settings are grouped into pages instead of one long list.
+- **Queue order.** Downloads start in the order of the list, and Move up and Move down change it.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added
