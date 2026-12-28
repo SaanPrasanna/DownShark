@@ -1,0 +1,4 @@
+-keep class org.libtorrent4j.swig.** { *; }
+-keepclassmembers class org.libtorrent4j.** { native <methods>; }
+-keepattributes SourceFile,LineNumberTable
+-dontwarn org.slf4j.**
