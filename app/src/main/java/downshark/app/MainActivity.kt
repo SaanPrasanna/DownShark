@@ -1,5 +1,7 @@
 package downshark.app
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -40,6 +42,8 @@ import kotlinx.coroutines.withContext
 class MainActivity : BrowserActivity() {
     private var section by mutableIntStateOf(HOME)
     var page by mutableStateOf("")
+    var unlocked by mutableStateOf(false)
+    val scriptOffers = androidx.compose.runtime.mutableStateListOf<ScriptOffer>()
     var searchSettings by mutableStateOf(false)
     var relink: Snapshot? = null
     private var restored = false
@@ -86,30 +90,36 @@ class MainActivity : BrowserActivity() {
         scope.launch(Dispatchers.IO) { kotlinx.coroutines.delay(700); runCatching { android.webkit.WebSettings.getDefaultUserAgent(app) } }
         page = savedInstanceState?.getString("page").orEmpty()
         when (savedInstanceState?.getInt("section")) { BROWSER -> showBrowser(); SETTINGS -> section = SETTINGS }
-        if (savedInstanceState == null) { handle(intent); updater.checkDaily() }
+        if (savedInstanceState == null) handle(intent)
         if (Build.VERSION.SDK_INT >= 33) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         scope.launch {
             app.downloads.loaded.join()
             if (app.downloads.downloads.value.any { it.status in DownloadService.ACTIVE }) runCatching { DownloadService.start(this@MainActivity) }
         }
+        scope.launch { lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (true) { updater.checkQuietly(); kotlinx.coroutines.delay(Updater.EVERY) } } }
         setContent {
             AppTheme {
                 val list by app.downloads.downloads.collectAsState()
                 BackHandler(section == HOME) { moveTaskToBack(true) }
                 BackHandler(section == BROWSER) { if (!tabs.back()) showHome() }
                 Surface(Modifier.fillMaxSize()) {
-                    AnimatedContent(section, transitionSpec = { fadeIn(Motion.medium()) togetherWith ExitTransition.KeepUntilTransitionsFinished }, label = "section") { shown -> Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) { when (shown) {
+                    AnimatedContent(section, transitionSpec = { pageTurn(if (targetState == HOME) -1 else 1, still = initialState == BROWSER) }, label = "section") { shown -> Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) { when (shown) {
                         BROWSER -> BrowserScreen(this@MainActivity)
                         SETTINGS -> SettingsScreen(this@MainActivity)
                         else -> HomeScreen(list, this@MainActivity, checking)
                     } } }
                 }
                 Dialogs()
-                UpdateDialog(updater)
+                UpdateSheet(updater, busy = section == BROWSER)
+                scriptOffers.firstOrNull()?.let { offer -> ScriptOfferDialog(this, offer) { scriptOffers.remove(offer) } }
                 grab?.let { GrabDialog(this, it) { grab = null } }
             }
         }
     }
+
+    override fun onStop() { super.onStop(); unlocked = false }
+
+    override fun onResume() { super.onResume(); updater.returned() }
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handle(intent) }
 
@@ -117,6 +127,17 @@ class MainActivity : BrowserActivity() {
         if (isFinishing && app.settings.clearOnExit) { app.library.clearHistory(); CookieManager.getInstance().removeAllCookies(null) }
         super.onDestroy()
     }
+
+    fun offerCode(code: String, source: String): Boolean {
+        val offer = runCatching { app.scripts.offer(code, source) }.getOrElse { toast(it.message.orEmpty()); return false }
+        if (offer == null) toast("This is not a userscript") else scriptOffers += offer
+        return offer != null
+    }
+    fun offerScript(url: String, otherwise: () -> Unit = { toast("This is not a userscript") }) {
+        scope.launch { runCatching { app.scripts.offer(url) }.onSuccess { if (it == null) otherwise() else scriptOffers += it }.onFailure { toast("The script could not be loaded: ${it.message}") } }
+    }
+    private val scriptFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) read(uri) { offerCode(it, "") } }
+    fun importScript() = scriptFile.launch(arrayOf("*/*"))
 
     var grab by mutableStateOf<String?>(null)
     val updater by lazy { Updater(this, scope) }

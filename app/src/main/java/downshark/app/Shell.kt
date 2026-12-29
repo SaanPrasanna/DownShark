@@ -57,6 +57,8 @@ object Motion {
     val ease = CubicBezierEasing(0.215f, 0.61f, 0.355f, 1f)
     fun <T> fast() = tween<T>(FAST, easing = ease)
     fun <T> medium() = tween<T>(MEDIUM, easing = ease)
+    fun <T> spatial() = spring<T>(0.86f, 420f)
+    fun <T> bouncy() = spring<T>(0.55f, 520f)
 }
 
 @Composable
@@ -81,7 +83,7 @@ fun SidePanel(open: Boolean, atEnd: Boolean, close: () -> Unit, content: @Compos
         AnimatedVisibility(open, enter = fadeIn(Motion.medium()), exit = fadeOut(Motion.fast())) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.5f)).clickable(remember { MutableInteractionSource() }, null, onClickLabel = t("Close"), onClick = close))
         }
-        AnimatedVisibility(open, Modifier.align(if (atEnd) Alignment.CenterEnd else Alignment.CenterStart), enter = slideInHorizontally(Motion.medium()) { it * sign }, exit = slideOutHorizontally(Motion.fast()) { it * sign }) {
+        AnimatedVisibility(open, Modifier.align(if (atEnd) Alignment.CenterEnd else Alignment.CenterStart), enter = slideInHorizontally(spring(0.9f, 380f)) { it * sign }, exit = slideOutHorizontally(Motion.fast()) { it * sign }) {
             Surface(Modifier.fillMaxHeight().widthIn(max = 320.dp).fillMaxWidth(0.82f), color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column {
                     Spacer(Modifier.fillMaxWidth().background(Bars.back).windowInsetsTopHeight(WindowInsets.statusBars))

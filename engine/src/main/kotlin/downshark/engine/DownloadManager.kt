@@ -45,6 +45,7 @@ data class NewDownload(
     val torrent: String = "",
     val torrentFiles: List<Int> = emptyList(),
     val expected: Long = 0,
+    val file: String = "",
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -124,7 +125,7 @@ class DownloadManager(
 
     fun add(new: NewDownload): String = addAll(listOf(new)).single()
 
-    suspend fun unfinished(): List<NewDownload> = withContext(serial) { records.values.toList().filter { it.status != Status.COMPLETED && it.status != Status.SEEDING && !it.url.startsWith("torrent:") }.map {
+    suspend fun unfinished(): List<NewDownload> = withContext(serial) { records.values.toList().filter { it.status != Status.COMPLETED && it.status != Status.SEEDING && !it.url.startsWith("torrent:") && !it.local }.map {
         NewDownload(it.url, it.fileName, it.kind, it.headers.filterKeys { k -> !k.equals("Cookie", true) && !k.equals("Authorization", true) }, it.pageUrl, it.videoTrack, it.audioTrack, it.options, "", it.autoName, it.subtitles, torrentFiles = it.torrentFiles)
     } }
 
@@ -135,7 +136,7 @@ class DownloadManager(
     }
 
     private suspend fun create(new: NewDownload, id: String) {
-        records[id] = Record(
+        val rec = Record(
                 id = id, url = new.url, headers = new.headers, pageUrl = new.pageUrl,
                 fileName = Media.safeName(new.fileName).ifEmpty { "download" }, kind = new.kind,
                 videoTrack = new.videoTrack, audioTrack = new.audioTrack, options = new.options, folder = new.folder, autoName = new.autoName, subtitles = new.subtitles, torrentFiles = new.torrentFiles, expected = new.expected,
@@ -145,6 +146,17 @@ class DownloadManager(
             runCatching { work(id).mkdirs(); file.copyTo(File(work(id), "meta.torrent")) }
             file.delete()
         }
+        if (new.file.isNotEmpty()) withContext(Dispatchers.IO) { take(rec, File(new.file)) }
+        records[id] = rec
+    }
+
+    private fun take(rec: Record, from: File) {
+        val to = File(work(rec.id).apply { mkdirs() }, "file")
+        if (!from.renameTo(to)) runCatching { from.copyTo(to, overwrite = true) }
+        from.delete()
+        val size = to.length()
+        if (size == 0L) { rec.status = Status.FAILED; rec.error = "The page gave an empty file"; return }
+        rec.size = size; rec.ranges = true; rec.parts = listOf(Part(0, size - 1, size))
     }
 
     fun pause(id: String) = act { records[id]?.let { if (it.status == Status.SEEDING) endSeeding(it) else if (it.status in ACTIVE) stop(it, Status.PAUSED) } }
@@ -210,7 +222,7 @@ class DownloadManager(
     }
 
     fun again(id: String) = act {
-        val rec = records[id] ?: return@act
+        val rec = records[id]?.takeIf { !it.local } ?: return@act
         create(NewDownload(rec.url, rec.fileName, rec.kind, rec.headers, rec.pageUrl, rec.videoTrack, rec.audioTrack, rec.options.copy(startAt = 0), rec.folder, false, rec.subtitles, torrentFiles = rec.torrentFiles, expected = rec.expected), UUID.randomUUID().toString())
     }
 
@@ -262,6 +274,7 @@ class DownloadManager(
     private fun allowed(rec: Record) = blockedBy(rec).isEmpty()
 
     private fun blockedBy(rec: Record): String = when {
+        rec.local -> ""
         !online -> "Waiting for a connection"
         rec.options.wifiOnly && !unmetered -> "Waiting for Wi-Fi"
         hold.isNotEmpty() && !rec.options.ignoreHold -> hold

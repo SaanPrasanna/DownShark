@@ -19,6 +19,12 @@ data class ProxySettings(val host: String, val port: Int, val socks: Boolean = f
 
 private class CredentialHost(val host: String)
 
+class HostRefused(val host: String) : java.io.IOException("$host is not allowed")
+
+class Guard(val allows: (String) -> Boolean)
+
+private val java.net.InetAddress.isHome get() = isLoopbackAddress || isSiteLocalAddress || isLinkLocalAddress || isAnyLocalAddress || address.size == 16 && address[0].toInt() and 0xFE == 0xFC
+
 class Http(
     base: OkHttpClient = OkHttpClient(),
     private val cookies: (String) -> String? = { null },
@@ -27,7 +33,11 @@ class Http(
     @Volatile var proxy: ProxySettings? = null
         set(value) { field = value; client.connectionPool.evictAll() }
 
+    @Volatile var resolver: okhttp3.Dns? = null
+        set(value) { field = value; client.connectionPool.evictAll() }
+
     private val client: OkHttpClient = base.newBuilder()
+        .dns(object : okhttp3.Dns { override fun lookup(hostname: String) = (resolver ?: okhttp3.Dns.SYSTEM).lookup(hostname) })
         .proxySelector(object : java.net.ProxySelector() {
             override fun select(uri: java.net.URI?) = listOf(proxy?.toProxy() ?: java.net.Proxy.NO_PROXY)
             override fun connectFailed(uri: java.net.URI?, address: java.net.SocketAddress?, e: java.io.IOException?) = Unit
@@ -44,6 +54,11 @@ class Http(
         .addNetworkInterceptor { chain ->
             val request = chain.request()
             val owner = request.tag(CredentialHost::class.java)?.host
+            request.tag(Guard::class.java)?.let { guard ->
+                if (!guard.allows(request.url.host)) throw HostRefused(request.url.host)
+                val route = chain.connection()?.route()
+                if (route != null && route.proxy.type() == java.net.Proxy.Type.DIRECT && route.socketAddress.address?.isHome == true) throw java.io.IOException("Local address")
+            }
             chain.proceed(
                 if (owner != null && !owner.equals(request.url.host, true))
                     request.newBuilder().removeHeader("Cookie").removeHeader("Authorization").build()

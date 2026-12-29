@@ -31,6 +31,7 @@ class App : Application() {
     lateinit var icons: Favicons private set
     lateinit var ads: AdBlocker private set
     lateinit var storage: Storage private set
+    val scripts by lazy { Userscripts(this) }
 
     lateinit var downloads: DownloadManager private set
     lateinit var torrentEngine: TorrentEngine private set
@@ -57,6 +58,7 @@ class App : Application() {
         ads = AdBlocker(this, http, settings)
         if (isPrivate) return
         storage = Storage(this, settings)
+        CoroutineScope(Dispatchers.IO).launch { PageFiles.tidy(this@App) }
         torrentEngine = TorrentEngine(File(filesDir, "torrent-engine"), http)
         downloads = DownloadManager(File(filesDir, "downloads"), http, finisher, initialHold = Conditions.reason(this), torrentEngine = torrentEngine::prepare)
         conditions = Conditions(this)
@@ -86,6 +88,8 @@ class App : Application() {
         val s = settings
         val proxy = if (!s.proxyOn || s.proxyType.isEmpty() || s.proxyHost.isBlank() || s.proxyPort !in 1..65535) null
             else ProxySettings(s.proxyHost.trim(), s.proxyPort, s.proxyType == "socks", s.proxyUser, Vault.open(s.proxyPassword).orEmpty())
+        val names = if (proxy == null) DnsChoice.use(s.dns, s.dnsAddress) else { DnsChoice.use("", ""); null }
+        http.resolver = names?.first
         val changed = http.proxy != proxy
         http.proxy = proxy
         if (changed && ::downloads.isInitialized) downloads.proxyChanged()
@@ -94,7 +98,8 @@ class App : Application() {
         })
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) return
         val run = java.util.concurrent.Executor { it.run() }
-        if (proxy == null) ProxyController.getInstance().clearProxyOverride(run) {}
+        if (names != null) ProxyController.getInstance().setProxyOverride(ProxyConfig.Builder().addProxyRule("http://127.0.0.1:${names.second}").build(), run) {}
+        else if (proxy == null) ProxyController.getInstance().clearProxyOverride(run) {}
         else ProxyController.getInstance().setProxyOverride(ProxyConfig.Builder().addProxyRule((if (proxy.socks) "socks5://" else "http://") + proxy.host + ":" + proxy.port).build(), run) {}
     }
 

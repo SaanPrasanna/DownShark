@@ -9,7 +9,7 @@ import org.json.JSONObject
 
 object Backup {
     private val json = Json { ignoreUnknownKeys = true }
-    private val LOCAL = setOf("proxyPassword", "lastClip", "currentTab")
+    private val LOCAL = setOf("proxyPassword", "lastClip", "currentTab", "lockPasswords")
 
     suspend fun create(app: App): String = JSONObject().apply {
         put("downshark", 1)
@@ -43,7 +43,7 @@ object Backup {
         }.commit()
         app.library.addBookmarks(bookmarks); app.library.addHistory(history)
         sites.forEach { (host, name, value) -> app.library.setSite("https://$host/", name, value) }
-        app.downloads.addAll(links.map { it.copy(torrent = "", folder = "") }, paused = true)
+        app.downloads.addAll(links.map { it.copy(torrent = "", folder = "", file = "") }, paused = true)
         app.applySettings(); app.applyProxy(); Language.load(app)
         return "Restored ${bookmarks.size} bookmarks and ${links.size} links"
     }

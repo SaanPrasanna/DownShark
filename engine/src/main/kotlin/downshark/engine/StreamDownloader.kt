@@ -62,8 +62,8 @@ class StreamDownloader(private val http: Http, private val probe: Probe, private
     }
 
     suspend fun run(rec: Record, work: File, limiter: RateLimiter): List<File> {
-        val manifest = manifest(rec.url, rec.headers)
-        val tracks = manifest.chosen(rec.videoTrack, rec.audioTrack, rec.options.audioOnly)
+        val tracks = if (rec.kind == Kind.PAIR) listOf(side(rec, rec.url, true), side(rec, rec.audioTrack, false))
+            else manifest(rec.url, rec.headers).chosen(rec.videoTrack, rec.audioTrack, rec.options.audioOnly)
         if (tracks.isEmpty()) throw UnsupportedStreamException("No playable tracks found")
         val plans = tracks.map { it to expand(load(it, rec), rec) }
 
@@ -98,6 +98,18 @@ class StreamDownloader(private val http: Http, private val probe: Probe, private
         return plans.zip(folders).map { (plan, dir) -> join(plan.second, dir, File(work, if (plan.first.video) "video" else "audio")) }
     }
 
+    private suspend fun side(rec: Record, url: String, video: Boolean): Track {
+        val headers = headersFor(url, rec)
+        val track = when (probe.run(url, headers).kind) {
+            null -> throw DownloadException(if (video) "The video link opens a web page, not a file" else "The sound link opens a web page, not a file")
+            Kind.HLS, Kind.DASH -> manifest(url, headers).let { m -> if (video) m.pickVideo("") else m.pickAudio("", null) ?: m.pickVideo("") } ?: throw UnsupportedStreamException("No playable tracks found")
+            else -> Track(url, video, segments = listOf(Segment(url)))
+        }
+        return track.copy(video = video)
+    }
+
+    private fun headersFor(url: String, rec: Record) = if (Media.host(url) == Media.host(rec.url)) rec.headers else rec.headers.filterKeys { it.lowercase() !in setOf("cookie", "authorization") }
+
     private suspend fun load(track: Track, rec: Record): List<Segment> {
         val playlist = track.playlist ?: return track.segments
         val (url, text) = http.text(playlist, rec.headers, rec.url)
@@ -106,7 +118,7 @@ class StreamDownloader(private val http: Http, private val probe: Probe, private
 
     private suspend fun expand(segments: List<Segment>, rec: Record): List<Segment> {
         val only = segments.singleOrNull()?.takeIf { it.length < 0 && it.key == null } ?: return segments
-        val info = probe.run(only.url, if (Media.host(only.url) == Media.host(rec.url)) rec.headers else rec.headers.filterKeys { it.lowercase() !in setOf("cookie", "authorization") })
+        val info = probe.run(only.url, headersFor(only.url, rec))
         if (!info.ranges || info.size <= CHUNK) return segments
         return (0 until info.size step CHUNK).map { Segment(only.url, it, minOf(CHUNK, info.size - it)) }
     }

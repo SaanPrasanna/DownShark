@@ -32,7 +32,7 @@ import kotlin.reflect.KMutableProperty0
 val SettingsPages = listOf(
     "General settings" to Icons.Default.Settings, "Download location" to Icons.Default.Folder, "Automation" to Icons.Default.AutoMode, "Scheduler" to Icons.Default.Schedule,
     "Notification settings" to Icons.Default.Notifications, "Retry settings" to Icons.Default.Refresh, "Proxy settings" to Icons.Default.VpnLock, "Torrent settings" to MagnetIcon,
-    "Browser settings" to Icons.Default.Public, "Ad blocker" to Icons.Default.Block, "Password manager" to Icons.Default.Key, "Backup" to Icons.Default.Save,
+    "Browser settings" to Icons.Default.Public, "Ad blocker" to Icons.Default.Block, "Userscripts" to Icons.Default.Extension, "Private DNS" to Icons.Default.Dns, "Password manager" to Icons.Default.Key, "Backup" to Icons.Default.Save,
 )
 
 private val Query = compositionLocalOf { "" }
@@ -54,18 +54,19 @@ fun SettingsScreen(activity: MainActivity) {
             BarButton(Icons.AutoMirrored.Filled.ArrowBack, "Back") { back() }
             if (search != null) BarSearch(search!!, "Settings search", Modifier.weight(1f)) { search = it }
             else {
-                Text(page.ifEmpty { "Settings" }, Modifier.weight(1f).padding(start = 8.dp), color = Bars.front, style = MaterialTheme.typography.titleLarge)
+                AnimatedContent(page.ifEmpty { "Settings" }, Modifier.weight(1f).padding(start = 8.dp), transitionSpec = { barTurn(if (targetState == "Settings") -1 else 1) }, label = "title") { Text(it, Modifier.fillMaxWidth(), color = Bars.front, style = MaterialTheme.typography.titleLarge) }
                 BarButton(Icons.Default.Search, "Settings search") { search = "" }
             }
         }
         val query = search.orEmpty()
         val listScroll = rememberScrollState()
+        val entrance = rememberEntrance()
         AnimatedContent(page to query.isBlank(), transitionSpec = {
             val way = if (initialState.first.isEmpty()) 1 else -1
-            (fadeIn(Motion.medium()) + slideInHorizontally(Motion.medium()) { way * it / 8 }) togetherWith ExitTransition.KeepUntilTransitionsFinished
+            pageTurn(way)
         }, label = "page") { (page, listed) -> Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).verticalScroll(if (page.isEmpty() && listed) listScroll else rememberScrollState()).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))) {
-            if (listed && page.isEmpty()) SettingsPages.forEach { (name, icon) ->
-                Row(Modifier.fillMaxWidth().clickable { search = null; activity.searchSettings = false; activity.page = name }.padding(20.dp, 16.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(24.dp)); Text(name, style = MaterialTheme.typography.bodyLarge) }
+            if (listed && page.isEmpty()) SettingsPages.forEachIndexed { i, (name, icon) ->
+                Row(Modifier.reveal(entrance, i).fillMaxWidth().clickable { search = null; activity.searchSettings = false; activity.page = name }.padding(20.dp, 16.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(24.dp)); Text(name, style = MaterialTheme.typography.bodyLarge) }
                 HorizontalDivider(thickness = 0.5.dp)
             } else CompositionLocalProvider(Query provides query) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -88,6 +89,8 @@ private fun Page(name: String, activity: MainActivity) = when (name) {
     "Torrent settings" -> TorrentSettingsPage(activity)
     "Browser settings" -> BrowserSettings(activity)
     "Ad blocker" -> AdSettings(activity)
+    "Userscripts" -> if (Query.current.isBlank()) ScriptSettings(activity) else Unit
+    "Private DNS" -> DnsSettings(activity)
     "Password manager" -> LoginSettings(activity)
     else -> BackupSettings(activity)
 }
@@ -254,10 +257,27 @@ private fun AdSettings(activity: MainActivity) {
 @Composable
 private fun LoginSettings(activity: MainActivity) {
     val app = activity.app
+    var locks by remember { mutableStateOf(app.settings.lockPasswords) }
+    if (locks && !activity.unlocked) {
+        if (Query.current.isBlank()) {
+            Text("Your saved logins are locked.")
+            Button({ Lock.check(activity, "Open saved logins") { activity.unlocked = true } }) { Text("Unlock") }
+        }
+        return
+    }
+    Flip("Lock with fingerprint or screen lock", locks) { on -> Lock.check(activity, if (on) "Lock saved logins" else "Remove the lock") { activity.unlocked = true; locks = on; app.settings.lockPasswords = on } }
+    Note("The lock hides this page. Saved logins are still used by themselves on their sites.")
     Note("For sites that ask for a user name and password in a pop-up, such as file hosts.")
+    var shown by remember { mutableStateOf<String?>(null) }
+    shown?.let { host ->
+        val login = remember(host) { app.library.login(host) }
+        AlertDialog({ shown = null }, { TextButton({ login?.let { activity.copySecret(it.second) }; shown = null }) { Text("Copy password") } }, dismissButton = { TextButton({ shown = null }) { Text("Close") } }, title = { androidx.compose.material3.Text(host) },
+            text = { Column { androidx.compose.material3.Text(login?.first.orEmpty()); if (login == null) Text("This password can no longer be read") else androidx.compose.material3.Text(login.second, style = MaterialTheme.typography.titleMedium) } },
+            properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn))
+    }
     val version by app.library.version.collectAsState()
     val logins = remember(version) { app.library.logins() }
-    if (Query.current.isBlank()) logins.forEach { (host, user) -> Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Text("$host  ·  $user", Modifier.weight(1f)); TextButton({ app.library.removeLogin(host) }) { Text("Remove") } } }
+    if (Query.current.isBlank()) logins.forEach { (host, user) -> Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { androidx.compose.material3.Text("$host  ·  $user", Modifier.weight(1f)); TextButton({ if (activity.unlocked) shown = host else Lock.check(activity, "Show the password") { activity.unlocked = true; shown = host } }) { Text("Show") }; TextButton({ app.library.removeLogin(host) }) { Text("Remove") } } }
     var adding by remember { mutableStateOf(false) }
     SettingButton("Add login") { adding = true }
     if (adding) {
@@ -266,6 +286,35 @@ private fun LoginSettings(activity: MainActivity) {
             Column { OutlinedTextField(host, { host = it }, label = { Text("Site, for example files.com") }, singleLine = true); OutlinedTextField(user, { user = it }, label = { Text("User name") }, singleLine = true); PasswordField(password) { password = it } }
         })
     }
+}
+
+@Composable
+private fun DnsSettings(activity: MainActivity) {
+    val app = activity.app
+    val s = app.settings
+    val scope = rememberCoroutineScope()
+    var choice by remember { mutableStateOf(s.dns) }
+    var own by remember { mutableStateOf(s.dnsAddress) }
+    var testing by remember { mutableStateOf(false) }
+    fun use(next: String) {
+        if (next.isEmpty()) { s.dns = ""; app.applyProxy(); activity.tabs.reload(); return }
+        testing = true
+        scope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { (DnsChoice.make(next, own) ?: error("The address must start with https://")).lookup("example.com") } }
+            testing = false
+            result.onSuccess { s.dnsAddress = own.trim(); s.dns = next; app.applyProxy(); activity.tabs.reload(); activity.toast("Private DNS is on") }
+                .onFailure { choice = s.dns; activity.toast("This DNS service does not answer: ${it.message}") }
+        }
+    }
+    Pick("DNS service", DnsChoice.options, choice) { choice = it; if (it != DnsChoice.OWN) use(it) }
+    if (choice == DnsChoice.OWN) {
+        OutlinedTextField(own, { own = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Address, for example https://dns.example.com/dns-query") })
+        SettingButton("Use this address") { use(DnsChoice.OWN) }
+    }
+    if (testing) LinearProgressIndicator(Modifier.fillMaxWidth())
+    Note("DNS turns a website name into its address. With this, your internet provider cannot read or block those questions. It only works inside DownShark and needs no VPN.")
+    Note("It opens sites that are blocked by name only. Your provider can still see which site you connect to. Torrents do not use it.")
+    if (s.proxyOn && s.proxyType.isNotEmpty()) Note("You use a proxy, so the proxy looks up the names and this setting waits.")
 }
 
 @Composable

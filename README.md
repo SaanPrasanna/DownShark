@@ -1,14 +1,14 @@
 # DownShark
 
 Free and open-source video downloader and download manager for Android. Its built-in browser finds the video and audio on
-web pages, blocks ads and skips the waiting pages of link shorteners. It also downloads HLS and DASH streams and torrents.
+web pages, blocks ads, runs userscripts and skips the waiting pages of link shorteners. It also downloads HLS and DASH streams and torrents.
 
 **[Download the newest APK](https://github.com/SaanPrasanna/DownShark/releases/latest)** (Android 10 or newer). Most phones need the `arm64-v8a` file.
 
 An open-source alternative to 1DM+. Not affiliated with or endorsed by 1DM; the name belongs to its owner.
 
-- `engine/`: plain Kotlin, no Android code. Probing, parallel downloads, HLS and DASH, subtitles, site rules, Mega, torrents, link grabber, schedule, queue, saved state. Tested on the PC.
-- `app/`: Android app (Compose UI, WebView detection, foreground service, MP4 conversion, ad blocker, backup, themes, languages).
+- `engine/`: plain Kotlin, no Android code. Probing, parallel downloads, HLS and DASH, subtitles, site rules, Mega, torrents, link grabber, private DNS, userscript rules, schedule, queue, saved state. Tested on the PC.
+- `app/`: Android app (Compose UI, WebView detection, foreground service, MP4 conversion, ad blocker, userscripts, backup, themes, languages).
   `HomeScreen` = start screen, `BrowserScreen`, `SettingsScreen`, `Dialogs` (download editor), `Shell` = shared bars and side panels.
 - `tools/languages.tsv`: translations. Edit it, then run `python tools/languages.py`. The app shows English where a text is missing.
 
@@ -30,7 +30,7 @@ downloaded release, or the other way round.
 - `.github/workflows/build.yml` runs the engine tests and builds the APKs for every push and pull request.
 - `.github/workflows/release.yml` runs when a tag such as `v1.7.0` is pushed. The tag has to match `versionName`. It tests,
   builds, signs the APKs with the release key and publishes them with the notes from `CHANGELOG.md`.
-- The app asks GitHub for the newest release once a day, checks the SHA-256 of what it downloads, and leaves the signature
+- The app asks GitHub for the newest release when it opens and every 30 minutes while it is on screen, checks the SHA-256 of what it downloads, and leaves the signature
   check and the installation to Android.
 - Repository secrets: `SIGNING_KEYSTORE` (base64) and `SIGNING_PASSWORD`. In a fork, use your own key
   and change `REPOSITORY` in `Updater.kt`.

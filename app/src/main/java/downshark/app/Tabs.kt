@@ -54,6 +54,10 @@ class Tab(val id: Long, val sniffer: Sniffer, url: String = "", title: String = 
     val frames: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     var held: Held? = null
     var icon: Bitmap? by mutableStateOf(null)
+    val ports = ArrayList<androidx.webkit.JavaScriptReplyProxy>()
+    val commands = mutableStateListOf<ScriptCommand>()
+    var hiding: androidx.webkit.ScriptHandler? = null
+    var scripts: Attached? = null
 }
 
 class Held(val from: Tab, val link: String?) { var asking = false }
@@ -61,6 +65,8 @@ class Held(val from: Tab, val link: String?) { var asking = false }
 @SuppressLint("SetJavaScriptEnabled")
 class Tabs(private val activity: BrowserActivity, private val private: Boolean) {
     private val app = activity.app
+    private val files = PageFiles(activity, activity.work)
+    val hidden = Hidden(app)
     private val settings = app.settings
     private val library = app.library
     val all = mutableStateListOf<Tab>()
@@ -104,7 +110,7 @@ class Tabs(private val activity: BrowserActivity, private val private: Boolean) 
     }
 
     private fun unload(tab: Tab) { tab.saved = Bundle().also { tab.view?.saveState(it) }; destroy(tab) }
-    private fun destroy(tab: Tab) { tab.view?.let { (it.parent as? ViewGroup)?.removeView(it); it.destroy() }; tab.view = null; tab.bypass = null; tab.held = null }
+    private fun destroy(tab: Tab) { tab.view?.let { (it.parent as? ViewGroup)?.removeView(it); it.destroy() }; tab.view = null; tab.bypass = null; tab.hiding = null; tab.scripts = null; tab.ports.clear(); tab.commands.clear(); tab.held = null }
 
     fun close(tab: Tab) {
         val index = all.indexOf(tab)
@@ -133,10 +139,12 @@ class Tabs(private val activity: BrowserActivity, private val private: Boolean) 
         val url = when {
             text.startsWith("http://") || text.startsWith("https://") -> text
             text.startsWith("magnet:") -> { current?.let { activity.check(text, it.sniffer) }; return }
+            Regex("\\d{1,3}(\\.\\d{1,3}){3}(:\\d+)?(/.*)?").matches(text) -> "http://$text"
             ' ' !in text && (Regex("[^/]+\\.[a-zA-Z0-9-]{2,}(:\\d+)?(/.*)?").matches(text) || text.startsWith("localhost")) -> "https://$text"
             else -> settings.search + Uri.encode(text)
         }
-        current?.let { load(it, url) } ?: open(url)
+        val load = { current?.let { load(it, url) } ?: open(url); Unit }
+        if (!private && downshark.engine.Userscript.isLink(url)) (activity as? MainActivity)?.offerScript(url, load) else load()
     }
 
     private fun load(tab: Tab, url: String) { tab.url = url; tab.view?.let { applySite(it, url); it.loadUrl(url) } }
@@ -171,6 +179,19 @@ class Tabs(private val activity: BrowserActivity, private val private: Boolean) 
         }
         reload()
     }
+
+    fun applyScripts() {
+        all.forEach { tab -> tab.view?.let { view -> tab.scripts?.let { app.scripts.detach(view, it) }; tab.scripts = app.scripts.attach(view, tab, activity); tab.commands.clear() } }
+        reload()
+    }
+
+    private fun applyHidden() = all.forEach { tab -> tab.view?.let { view -> tab.hiding?.remove(); tab.hiding = hidden.attach(view) } }
+    fun hide(tab: Tab, selector: String) {
+        hidden.set(tab.url, (hidden.on(tab.url) + selector).distinct())
+        applyHidden()
+        tab.view?.evaluateJavascript("document.querySelectorAll(${JSONObject.quote(selector)}).forEach(function(e){e.style.setProperty('display','none','important')})", null)
+    }
+    fun showAgain(tab: Tab, kept: List<String>) { hidden.set(tab.url, kept); applyHidden(); if (tab === current) reload() }
 
     fun destroyAll() = all.forEach(::destroy)
 
@@ -218,6 +239,11 @@ class Tabs(private val activity: BrowserActivity, private val private: Boolean) 
         tab.sniffer.userAgent = settings.userAgentString
         CookieManager.getInstance().setAcceptThirdPartyCookies(this, this@Tabs.settings.thirdPartyCookies && !private)
         setDownloadListener { url, _, _, _, _ ->
+            if (url.startsWith("blob:") || url.startsWith("data:")) {
+                files.save(url, listOfNotNull(tab, all.firstOrNull { it.id == tab.openedBy }), tab.page.ifEmpty { all.firstOrNull { it.id == tab.openedBy }?.page.orEmpty() })
+                if (tab.held != null) later { settle(tab, null, false) } else if (tab.openedBy != 0L && copyBackForwardList().size == 0) later { close(tab) }
+                return@setDownloadListener
+            }
             tab.sniffer.navigationBecameDownload()
             if (tab.openedBy != 0L && !canGoBack() && copyBackForwardList().size == 0) close(tab)
             else if (tab.url == url || copyBackForwardList().size == 0) { tab.url = copyBackForwardList().currentItem?.url.orEmpty().takeIf { it != url }.orEmpty(); persist() }
@@ -247,6 +273,10 @@ class Tabs(private val activity: BrowserActivity, private val private: Boolean) 
         app.ads.attach(this, { adsBlockedOn(tab.page) }, { tab.page })
         Bypass.listen(this, app.http)
         if (this@Tabs.settings.bypass) tab.bypass = Bypass.attach(this)
+        files.attach(this, tab)
+        tab.hiding = hidden.attach(this)
+        app.scripts.open(this)
+        tab.scripts = app.scripts.attach(this, tab, activity)
     }
 
     private fun settle(child: Tab, url: String?, open: Boolean) {
@@ -280,7 +310,7 @@ class Tabs(private val activity: BrowserActivity, private val private: Boolean) 
 
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
             val url = request.url.toString()
-            if (request.isForMainFrame) { page = url; tab.frames.clear(); tab.sniffer.navigating(url); return null }
+            if (request.isForMainFrame) { page = url; tab.frames.clear(); tab.sniffer.navigating(url); view.post { tab.commands.clear(); if (tab.ports.size > 30) tab.ports.subList(0, tab.ports.size - 30).clear() }; return null }
             if (adsBlockedOn(page)) {
                 val load = AdBlocker.loadOf(request)
                 val from = request.requestHeaders["Referer"]?.takeIf { it.startsWith("http") && Media.host(it) in tab.frames } ?: page
@@ -297,6 +327,7 @@ class Tabs(private val activity: BrowserActivity, private val private: Boolean) 
                 if (!request.isForMainFrame) return false
                 val web = request.url.scheme!!.startsWith("http")
                 if (tab.held != null) { if (!web) return false; if (judged != url) { judged = url; later { judge(tab, url) } }; return true }
+                if (web && !private && url !in wanted && downshark.engine.Userscript.isLink(url)) { (activity as? MainActivity)?.offerScript(url) { wanted += url; view.loadUrl(url) }; return true }
                 if (web && page.startsWith("http")) {
                     if (settings.bypass) app.ads.skip(url, page)?.let { real -> val from = page; later { if (tab.view === view) view.loadUrl(real, mapOf("Referer" to from)) }; return true }
                     if (adsBlockedOn(page) && url !in wanted && app.ads.blocksPage(url, page)) {

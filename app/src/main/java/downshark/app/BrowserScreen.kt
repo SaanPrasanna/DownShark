@@ -39,7 +39,7 @@ import downshark.engine.Kind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private enum class Sheet { FOUND, HISTORY, SITE }
+private enum class Sheet { FOUND, HISTORY, SITE, SCRIPTS }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,12 +51,14 @@ fun BrowserScreen(activity: BrowserActivity) {
     var sheet by remember { mutableStateOf<Sheet?>(null) }
     var bookmarks by remember { mutableStateOf(false) }
     var finding by remember(tab.id) { mutableStateOf(false) }
+    var hiding by remember(tab.id) { mutableStateOf(false) }
     val bottom = app.settings.addressAtBottom
-    val bar = @Composable { Toolbar(activity, tab, found.size, { sheet = it }, { bookmarks = true }) { finding = true } }
+    val bar = @Composable { Toolbar(activity, tab, found.size, { sheet = it }, { bookmarks = true }, { hiding = true }) { finding = true } }
     Box(Modifier.fillMaxSize().background(Bars.back)) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             if (!bottom) bar()
             if (finding) Surface { FindBar(tab) { finding = false } }
+            activity.taking?.let { p -> Surface(color = MaterialTheme.colorScheme.secondaryContainer) { Column(Modifier.fillMaxWidth()) { Text("Saving the file from the page. Keep it open.", Modifier.padding(12.dp, 6.dp), style = MaterialTheme.typography.bodySmall); LinearProgressIndicator({ p }, Modifier.fillMaxWidth()) } } }
             if (tab.progress < 1f) LinearProgressIndicator({ tab.progress }, Modifier.fillMaxWidth().height(2.dp))
             AndroidView({ FrameLayout(it) }, Modifier.fillMaxWidth().weight(1f)) { frame ->
                 val view = tab.view
@@ -65,6 +67,7 @@ fun BrowserScreen(activity: BrowserActivity) {
                     view?.let { (it.parent as? ViewGroup)?.removeView(it); frame.addView(it, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT) }
                 }
             }
+            if (hiding) PickerBar(activity, tab) { hiding = false }
             if (bottom) bar()
         }
         SidePanel(activity.showTabs, false, { activity.showTabs = false }) { TabPanel(activity) { activity.showTabs = false } }
@@ -76,13 +79,14 @@ fun BrowserScreen(activity: BrowserActivity) {
                 Sheet.FOUND -> FoundList(activity, tab, found) { sheet = null; activity.pick(it) }
                 Sheet.HISTORY -> HistoryList(activity) { sheet = null }
                 Sheet.SITE -> SiteSettings(activity, tab)
+                Sheet.SCRIPTS -> ScriptSheet(activity, tab) { sheet = null }
             }
         }
     }
 }
 
 @Composable
-private fun Toolbar(activity: BrowserActivity, tab: Tab, found: Int, show: (Sheet) -> Unit, bookmarks: () -> Unit, find: () -> Unit) {
+private fun Toolbar(activity: BrowserActivity, tab: Tab, found: Int, show: (Sheet) -> Unit, bookmarks: () -> Unit, hide: () -> Unit, find: () -> Unit) {
     val tabs = activity.tabs
     val app = activity.app
     val library = app.library
@@ -121,14 +125,14 @@ private fun Toolbar(activity: BrowserActivity, tab: Tab, found: Int, show: (Shee
             IconButton({ if (found > 0) show(Sheet.FOUND) else activity.toast(if (app.settings.capture) "No media found yet. Play the video first." else "Capture audio/video is turned off in the menu.") }) {
                 BadgedBox({ if (found > 0) Badge { Text("$found") } }) { Icon(Icons.Default.Download, if (found == 1) t("1 file found") else t("$found files found"), tint = Bars.front) }
             }
-            BrowserMenu(activity, tab, show, bookmarks, find)
+            BrowserMenu(activity, tab, show, bookmarks, hide, find)
         }
         if (!app.settings.addressAtBottom) Suggestions(app.icons, suggestions, ::go)
     }
 }
 
 @Composable
-private fun BrowserMenu(activity: BrowserActivity, tab: Tab, show: (Sheet) -> Unit, bookmarks: () -> Unit, find: () -> Unit) = Box {
+private fun BrowserMenu(activity: BrowserActivity, tab: Tab, show: (Sheet) -> Unit, bookmarks: () -> Unit, hide: () -> Unit, find: () -> Unit) = Box {
     val tabs = activity.tabs
     val app = activity.app
     val s = app.settings
@@ -155,6 +159,8 @@ private fun BrowserMenu(activity: BrowserActivity, tab: Tab, show: (Sheet) -> Un
         Item(if (tab.blocked > 0) "Block ads (${tab.blocked} blocked)" else "Block ads", Icons.Default.Block, tabs.adsBlockedOn(tab.url)) {
             if (s.adBlock) tabs.setAdsBlocked(tab.url, !tabs.adsBlockedOn(tab.url)) else activity.toast("Turn on the ad blocker in Settings first")
         }
+        Item("Hide part of the page", Icons.Default.HideSource, action = hide)
+        if (main != null || app.scripts.all.isNotEmpty()) Item("Userscripts", Icons.Default.Extension) { show(Sheet.SCRIPTS) }
         Item("AdsBypasser", Icons.Default.FastForward, s.bypass) { s.bypass = !s.bypass; tabs.applyBypass() }
         Item("Capture audio/video", Icons.Default.VideoLibrary, s.capture) { s.capture = !s.capture; tabs.reload() }
         if (main != null) {
@@ -218,6 +224,7 @@ private fun FoundList(activity: BrowserActivity, tab: Tab, found: List<Found>, o
                     DropdownMenu(menu, { menu = false }) {
                         if (f.problem.isEmpty()) MenuItem("Download", Icons.Default.Download) { menu = false; onPick(f) }
                         MenuItem("Copy download link", Icons.Default.ContentCopy) { menu = false; activity.copy(f.url) }
+                        if (f.problem.isEmpty() && f.mime.startsWith("video")) MenuItem("Join with a sound link", Icons.Default.Merge) { menu = false; activity.join = JoinRequest(f.url, found.firstOrNull { it.url != f.url && it.mime.startsWith("audio") }?.url.orEmpty(), f.fileName, f.pageUrl, f.headers) }
                         MenuItem("Share link", Icons.Default.Share) { menu = false; activity.shareText(f.url) }
                     }
                 }
@@ -336,6 +343,7 @@ private fun SiteSettings(activity: BrowserActivity, tab: Tab) {
                 Choice(p.label.replaceFirstChar(Char::uppercase), listOf("" to "Ask", "allow" to "Allow", "block" to "Block"), library.site(tab.url, p.name).orEmpty()) { library.setSite(tab.url, p.name, it.ifEmpty { null }) }
             }
         }
+        HiddenList(activity, tab)
         TextButton({ PageTools.clearSite(activity, tab) }) { Text("Clear this site's cookies and data") }
     }
 }

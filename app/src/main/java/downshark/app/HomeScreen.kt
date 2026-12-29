@@ -3,7 +3,6 @@ package downshark.app
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -20,7 +19,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -48,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import downshark.engine.Category
 import downshark.engine.Kind
+import downshark.engine.isLocal
 import downshark.engine.Snapshot
 import downshark.engine.Status
 import java.time.DayOfWeek
@@ -136,14 +140,17 @@ fun HomeScreen(all: List<Snapshot>, activity: MainActivity, checking: Boolean) {
     BackHandler(plus) { plus = false }
 
     val actions = RowActions(activity, scope, ::resume) { ask = it as Ask? }
+    val entrance = rememberEntrance(all.isEmpty())
+    val behind = animateFloatAsState(if (drawer) 1f else 0f, Motion.spatial(), label = "behind")
+    val aside = if (androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().graphicsLayer { translationX = behind.value * aside * size.width * 0.12f }) {
             Column(Modifier.fillMaxWidth().background(Bars.back).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
-                Row(Modifier.height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (picked.isNotEmpty()) SelectionBar(chosen, shown, actions, { picked = it }) { ask = Ask.Delete(chosen) }
-                    else if (search != null) {
+                AnimatedContent(if (picked.isNotEmpty()) 2 else if (search != null) 1 else 0, transitionSpec = { barTurn(if (targetState > initialState) 1 else -1) }, label = "bar") { mode -> Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (mode == 2) SelectionBar(chosen, shown, actions, { picked = it }) { ask = Ask.Delete(chosen) }
+                    else if (mode == 1) {
                         BarButton(Icons.AutoMirrored.Filled.ArrowBack, "Close search") { search = null }
-                        BarSearch(search!!, "Search downloads", Modifier.weight(1f)) { search = it }
+                        BarSearch(search.orEmpty(), "Search downloads", Modifier.weight(1f)) { if (search != null) search = it }
                         BarButton(Icons.Default.Close, "Clear") { search = "" }
                     } else {
                         BarButton(Icons.Default.Menu, "Open menu") { drawer = true }
@@ -152,7 +159,7 @@ fun HomeScreen(all: List<Snapshot>, activity: MainActivity, checking: Boolean) {
                             val speed = all.sumOf { it.speed }
                             val filter = listOfNotNull(type?.let { t(it.folder) }, if (torrents) t("Torrents") else null, period?.let { t(it.label) })
                             val line = if (filter.isNotEmpty()) filter.joinToString("  ·  ") else if (speed > 0) "${bytes(speed)}/s" else ""
-                            if (line.isNotEmpty()) Text(line, color = Bars.front, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall)
+                            if (line.isNotEmpty()) { if (filter.isEmpty()) Rolling(line, color = Bars.front, style = MaterialTheme.typography.labelSmall) else Text(line, color = Bars.front, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall) }
                         }
                         BarButton(Icons.Default.Search, "Search") { search = "" }
                         Box {
@@ -164,7 +171,7 @@ fun HomeScreen(all: List<Snapshot>, activity: MainActivity, checking: Boolean) {
                         BarButton(MagnetIcon, "Add torrent") { activity.openTorrent() }
                         MainMenu(activity, all, { picked = shown.map { it.id }.toSet() }, ::resume) { ask = it as Ask? }
                     }
-                }
+                } }
                 ScrollableTabRow(pager.currentPage, containerColor = Bars.back, contentColor = Bars.front, edgePadding = 0.dp, divider = {},
                     indicator = { p -> if (pager.currentPage < p.size) TabRowDefaults.SecondaryIndicator(Modifier.then(with(TabRowDefaults) { Modifier.tabIndicatorOffset(p[pager.currentPage]) }), color = Bars.mark) }) {
                     HomeTab.entries.forEachIndexed { i, tab ->
@@ -174,38 +181,41 @@ fun HomeScreen(all: List<Snapshot>, activity: MainActivity, checking: Boolean) {
                 }
             }
             if (checking) LinearProgressIndicator(Modifier.fillMaxWidth())
-            HorizontalPager(pager, Modifier.weight(1f)) { index ->
+            HorizontalPager(pager, Modifier.weight(1f)) { index -> Box(Modifier.fillMaxSize().graphicsLayer {
+                val away = kotlin.math.abs(pager.currentPage - index + pager.currentPageOffsetFraction).coerceIn(0f, 1f)
+                alpha = 1f - 0.5f * away; scaleX = 1f - 0.06f * away; scaleY = 1f - 0.06f * away
+            }) {
                 val tab = HomeTab.entries[index]
-                if (tab == HomeTab.SCHEDULER) { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { SchedulerSettings(activity) }; return@HorizontalPager }
+                if (tab == HomeTab.SCHEDULER) { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { SchedulerSettings(activity) }; return@Box }
                 val list = remember(filtered, order, tab) { sorted(filtered.filter { tab.has(it) }) }
-                if (list.isEmpty()) { Box(Modifier.fillMaxSize(), Alignment.Center) { Text(if (all.isEmpty()) "No downloads yet. Tap + to add a link, or open the browser." else "No records found", Modifier.padding(32.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }; return@HorizontalPager }
+                if (list.isEmpty()) { Box(Modifier.fillMaxSize(), Alignment.Center) { Text(if (all.isEmpty()) "No downloads yet. Tap + to add a link, or open the browser." else "No records found", Modifier.padding(32.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }; return@Box }
                 val scroll = rememberLazyListState()
                 LaunchedEffect(list.first().id) { if (scroll.firstVisibleItemIndex <= 1) scroll.scrollToItem(0) }
                 LazyColumn(Modifier.fillMaxSize(), scroll, contentPadding = PaddingValues(bottom = 96.dp)) {
-                    items(list, key = { it.id }) { d ->
+                    itemsIndexed(list, key = { _, d -> d.id }) { i, d ->
                         val source = remember { MutableInteractionSource() }
-                        DownloadRow(d, d.id in picked, actions, Modifier.animateItem(Motion.medium(), Motion.medium(), Motion.fast()).shrinkOn(source, 0.98f).combinedClickable(
+                        DownloadRow(d, d.id in picked, actions, Modifier.animateItem(Motion.medium(), Motion.spatial(), Motion.fast()).reveal(entrance, i).shrinkOn(source, 0.98f).combinedClickable(
                             source, LocalIndication.current,
                             onLongClickLabel = t("Select"), onLongClick = { picked = picked xor d.id },
                             onClick = { if (picked.isNotEmpty()) picked = picked xor d.id else ask = Ask.Menu(d) },
                         ))
                     }
                 }
-            }
+            } }
         }
         AnimatedVisibility(plus, enter = fadeIn(Motion.medium()), exit = fadeOut(Motion.fast())) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.4f)).clickable(onClickLabel = t("Close")) { plus = false }) }
         if (picked.isEmpty()) Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().safeDrawingPadding().padding(16.dp), verticalAlignment = Alignment.Bottom) {
             val globe = remember { MutableInteractionSource() }
-            AnimatedVisibility(!plus, enter = fadeIn(Motion.medium()), exit = fadeOut(Motion.fast())) { SmallFloatingActionButton({ activity.openBrowser() }, Modifier.shrinkOn(globe, 0.9f), shape = CircleShape, interactionSource = globe) { Icon(Icons.Default.Public, t("Open browser")) } }
+            AnimatedVisibility(!plus, enter = fadeIn(Motion.medium()) + scaleIn(Motion.bouncy(), 0.5f), exit = fadeOut(Motion.fast()) + scaleOut(Motion.fast(), 0.5f)) { SmallFloatingActionButton({ activity.openBrowser() }, Modifier.shrinkOn(globe, 0.9f), shape = CircleShape, interactionSource = globe) { Icon(Icons.Default.Public, t("Open browser")) } }
             Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                AnimatedVisibility(plus, enter = fadeIn(Motion.medium()) + slideInVertically(Motion.medium()) { it / 4 }, exit = fadeOut(Motion.fast()) + slideOutVertically(Motion.fast()) { it / 4 }) { Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                AnimatedVisibility(plus, enter = fadeIn(Motion.medium()) + scaleIn(Motion.spatial(), 0.5f, TransformOrigin(1f, 1f)) + slideInVertically(Motion.spatial()) { it / 3 }, exit = fadeOut(Motion.fast()) + scaleOut(Motion.medium(), 0.6f, TransformOrigin(1f, 1f))) { Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     @Composable fun More(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, action: () -> Unit) = ExtendedFloatingActionButton({ Text(label) }, { Icon(icon, t(label)) }, { plus = false; action() })
                     More("Add torrent file", MagnetIcon) { activity.openTorrent() }
                     More("Add from clipboard", Icons.Default.ContentPaste) { activity.fromClipboard(ask = true) }
                     More("Add link", Icons.Default.Link) { ask = Ask.Add }
                 } }
-                val turn = animateFloatAsState(if (plus) 45f else 0f, Motion.medium(), label = "plus")
+                val turn = animateFloatAsState(if (plus) 45f else 0f, Motion.bouncy(), label = "plus")
                 val add = remember { MutableInteractionSource() }
                 FloatingActionButton({ plus = !plus }, Modifier.shrinkOn(add, 0.92f), shape = CircleShape, containerColor = MaterialTheme.colorScheme.primary, interactionSource = add) { Icon(Icons.Default.Add, t(if (plus) "Close" else "Add download"), Modifier.graphicsLayer { rotationZ = turn.value }) }
             }
@@ -256,16 +266,16 @@ private class RowActions(val activity: MainActivity, val scope: kotlinx.coroutin
         if (d.status == Status.QUEUED && !d.options.ignoreHold) item("Force start") { resume { manager.setOptions(d.id, d.options.copy(startAt = 0, ignoreHold = true, priority = 9)) } }
         if (d.status == Status.SEEDING) item("Stop sharing") { manager.pause(d.id) }
         if (d.kind == Kind.TORRENT && open) item("Select torrent files") { ask(Ask.Files(d)) }
-        if (open && d.kind != Kind.TORRENT) {
+        if (open && d.kind != Kind.TORRENT && d.kind != Kind.PAIR && !isLocal(d.url)) {
             item("Refresh link") { ask(Ask.Link(d)) }
             if (d.pageUrl.isNotEmpty()) item("Refresh link in browser") { activity.relink = d; activity.showBrowser(); activity.tabs.open(d.pageUrl); activity.toast("Start the download on the page again. It will continue the old one.") }
         }
         if (open && !d.scheduled) item("Add to scheduler") { schedule(d) }
         if (d.scheduled) item("Remove from scheduler") { resume { manager.setOptions(d.id, d.options.copy(startAt = 0)) } }
         if (open) item("Change settings") { ask(Ask.Edit(d)) }
-        if (!d.url.startsWith("torrent:") && d.status != Status.FINISHING) item("Redownload") { resume { manager.again(d.id) } }
+        if (!d.url.startsWith("torrent:") && !isLocal(d.url) && d.status != Status.FINISHING) item("Redownload") { resume { manager.again(d.id) } }
         item("Remove") { ask(Ask.Delete(listOf(d))) }
-        if (!d.url.startsWith("torrent:")) item("Copy download link") { activity.copy(d.url); activity.toast("Download link copied") }
+        if (!d.url.startsWith("torrent:") && !isLocal(d.url)) item("Copy download link") { activity.copy(d.url); activity.toast("Download link copied") }
         if (d.pageUrl.isNotEmpty()) item("Open source page") { activity.showBrowser(); activity.tabs.open(d.pageUrl) }
         if (single && d.status != Status.FINISHING) item("Rename") { ask(Ask.Rename(d)) }
         if (d.status == Status.COMPLETED && single) item("Move to folder") { move(d) }
@@ -306,13 +316,20 @@ private class RowActions(val activity: MainActivity, val scope: kotlinx.coroutin
 private fun DownloadRow(d: Snapshot, selected: Boolean, actions: RowActions, modifier: Modifier) {
     val tone = Bars.of(d.status)
     val fill = animateColorAsState(tone.copy(alpha = if (d.status == Status.COMPLETED) 0.10f else 0.18f), Motion.medium(), label = "fill")
-    val fraction = animateFloatAsState(if (d.status == Status.FAILED) d.fraction?.coerceAtLeast(0.02f) ?: 1f else d.fraction ?: 0f, tween(600, easing = LinearEasing), label = "progress")
+    val fraction = animateFloatAsState(if (d.status == Status.FAILED) d.fraction?.coerceAtLeast(0.02f) ?: 1f else d.fraction ?: 0f, androidx.compose.animation.core.spring(1f, 12f, 0.0005f), label = "progress")
     val ground = animateColorAsState(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface, Motion.fast(), label = "ground")
     val front = MaterialTheme.colorScheme.onSurface
+    val running = animateFloatAsState(if (d.status == Status.RUNNING) 1f else 0f, tween(500, easing = Motion.ease), label = "running")
     Row(modifier.fillMaxWidth()
-        .drawBehind { drawRect(ground.value); if (!selected) { val w = size.width * fraction.value; drawRect(fill.value, Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f, 0f), Size(w, size.height)) } }
+        .drawBehind {
+            drawRect(ground.value)
+            if (selected) return@drawBehind
+            val w = size.width * fraction.value
+            if (running.value < 1f) drawRect(fill.value.copy(alpha = fill.value.alpha * (1f - running.value)), Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f, 0f), Size(w, size.height))
+            if (running.value > 0f) drawProgress(w, tone, running.value)
+        }
         .heightIn(min = 60.dp).padding(start = 12.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(if (selected) Icons.Default.CheckCircle else if (d.kind == Kind.TORRENT && !d.done) MagnetIcon else iconOf(d.type), null, Modifier.size(30.dp), tint = if (selected) MaterialTheme.colorScheme.primary else front.copy(alpha = 0.75f))
+        Swap(selected to if (d.kind == Kind.TORRENT && !d.done) MagnetIcon else iconOf(d.type)) { (on, type) -> Icon(if (on) Icons.Default.CheckCircle else type, null, Modifier.size(30.dp), tint = if (on) MaterialTheme.colorScheme.primary else front.copy(alpha = 0.75f)) }
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             androidx.compose.material3.Text(d.fileName, maxLines = 2, overflow = TextOverflow.Ellipsis, fontSize = 14.sp, lineHeight = 18.sp, color = front)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -330,8 +347,10 @@ private fun DownloadRow(d: Snapshot, selected: Boolean, actions: RowActions, mod
             Status.COMPLETED -> Icons.Default.FileOpen to "Open"
             Status.FINISHING -> null to ""
         }
-        if (icon != null) IconButton({ actions.main(d) }) { Icon(icon, t(label), tint = front) }
-        else Box(Modifier.size(48.dp), Alignment.Center) { CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp) }
+        Swap(icon to label) { (icon, label) ->
+            if (icon != null) IconButton({ actions.main(d) }) { Icon(icon, t(label), tint = front) }
+            else Box(Modifier.size(48.dp), Alignment.Center) { CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp) }
+        }
     }
     HorizontalDivider(thickness = 0.5.dp)
 }
@@ -362,7 +381,7 @@ private fun RowScope.SelectionBar(chosen: List<Snapshot>, shown: List<Snapshot>,
     val manager = actions.activity.app.downloads
     val ids = chosen.map { it.id }.toSet()
     BarButton(Icons.Default.Close, "Cancel selection") { pick(emptySet()) }
-    Text("${chosen.size}", Modifier.weight(1f), color = Bars.front, style = MaterialTheme.typography.titleLarge)
+    Rolling("${chosen.size}", Modifier.weight(1f), color = Bars.front, style = MaterialTheme.typography.titleLarge)
     BarButton(Icons.Default.PlayArrow, "Resume") { actions.resume { ids.forEach { manager.resume(it) } } }
     BarButton(Icons.Default.Pause, "Pause") { chosen.filter { !it.done }.forEach { manager.pause(it.id) } }
     BarButton(Icons.Default.Delete, "Remove", delete)
@@ -374,7 +393,7 @@ private fun RowScope.SelectionBar(chosen: List<Snapshot>, shown: List<Snapshot>,
         DropdownMenu(open, { open = false }) {
             @Composable fun Item(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, action: () -> Unit) = MenuItem(label, icon) { open = false; action() }
             Item("Select all", Icons.Default.SelectAll) { pick(shown.map { it.id }.toSet()) }
-            Item("Redownload", Icons.Default.Refresh) { actions.resume { chosen.filter { !it.url.startsWith("torrent:") }.forEach { manager.again(it.id) } }; pick(emptySet()) }
+            Item("Redownload", Icons.Default.Refresh) { actions.resume { chosen.filter { !it.url.startsWith("torrent:") && !isLocal(it.url) }.forEach { manager.again(it.id) } }; pick(emptySet()) }
             Item("Copy download link", Icons.Default.ContentCopy) { actions.activity.copy(chosen.joinToString("\n") { it.url }); pick(emptySet()) }
             Item("Export download links", Icons.Default.FileUpload) { actions.activity.exportLinks(chosen.map { it.url }) }
             if (chosen.size == 1) Item("More actions", Icons.Default.MoreHoriz) { actions.ask(Ask.Menu(chosen[0])); pick(emptySet()) }
@@ -404,6 +423,8 @@ private fun MainMenu(activity: MainActivity, all: List<Snapshot>, selectAll: () 
             "More tools" -> {
                 Back("More tools")
                 Item("Batch download", Icons.Default.LibraryAdd) { ask(Ask.Batch) }
+                Item("Join video and sound", Icons.Default.Merge) { activity.join = JoinRequest() }
+                Item("Userscripts", Icons.Default.Code) { activity.showSettings("Userscripts") }
                 Item("Export download links", Icons.Default.FileUpload) { activity.exportLinks(all.map { it.url }) }
                 Item("Clear inactive notifications", Icons.Default.NotificationsOff) { activity.getSystemService(android.app.NotificationManager::class.java).activeNotifications.filter { it.tag != null }.forEach { n -> activity.getSystemService(android.app.NotificationManager::class.java).cancel(n.tag, n.id) } }
                 Item("Password manager", Icons.Default.Key) { activity.showSettings("Password manager") }

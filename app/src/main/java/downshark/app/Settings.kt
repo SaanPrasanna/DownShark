@@ -73,6 +73,10 @@ class Settings(context: Context) {
     var popups by bool(false)
     var secureIncognito by bool(true)
 
+    var dns by text("")
+    var dnsAddress by text("")
+    var lockPasswords by bool(false)
+
     fun defaults() = Options(connections = connections, wifiOnly = wifiOnly, maxRetries = retries, seedPercent = seedPercent)
 
     private fun int(default: Int) = PropertyDelegateProvider<Any?, ReadWriteProperty<Any?, Int>> { _, p -> kinds[p.name] = Int::class; object : ReadWriteProperty<Any?, Int> {

@@ -1,4 +1,4 @@
-ALL	TODO	सभी	සියල්ල	الكل
+A script can read and change everything on these websites, also passwords you type. Install only scripts you trust.	Un script puede leer y cambiar todo en estos sitios, también las contraseñas que escribas. Instala solo scripts de confianza.	स्क्रिप्ट इन वेबसाइटों पर सब कुछ पढ़ और बदल सकती है, आपके लिखे पासवर्ड भी। केवल भरोसेमंद स्क्रिप्ट इंस्टॉल करें।	ස්ක්‍රිප්ට් එකකට මෙම අඩවිවල සියල්ල, ඔබ ටයිප් කරන මුරපදද, කියවීමට හා වෙනස් කිරීමට හැක. විශ්වාස කරන ස්ක්‍රිප්ට් පමණක් ස්ථාපනය කරන්න.	يمكن للنص قراءة كل شيء على هذه المواقع وتغييره، حتى كلمات المرور التي تكتبها. ثبّت فقط ما تثق به.
 Action	Acción	कार्रवाई	ක්‍රියාව	إجراء
 Active	Activas	सक्रिय	ක්‍රියාත්මක	نشط
 Ad blocker	Bloqueador de anuncios	विज्ञापन अवरोधक	දැන්වීම් අවහිරකය	مانع الإعلانات
@@ -14,16 +14,23 @@ Add torrent	Añadir torrent	टोरेंट जोड़ें	ටොරන�
 Add torrent file	Añadir archivo torrent	टोरेंट फ़ाइल जोड़ें	ටොරන්ට් ගොනුවක් එක් කරන්න	إضافة ملف تورنت
 Address	Dirección	पता	ලිපිනය	العنوان
 Address bar at the bottom	Barra de direcciones abajo	पता बार नीचे रखें	ලිපින තීරුව පහළින්	شريط العنوان في الأسفل
+Address ending in .user.js	Dirección que termina en .user.js	.user.js पर समाप्त होने वाला पता	.user.js වලින් අවසන් වන ලිපිනය	عنوان ينتهي بـ .user.js
+Address, for example https://dns.example.com/dns-query	Dirección, por ejemplo https://dns.example.com/dns-query	पता, जैसे https://dns.example.com/dns-query	ලිපිනය, උදා: https://dns.example.com/dns-query	العنوان، مثل https://dns.example.com/dns-query
+AdGuard (blocks ads)	AdGuard (bloquea anuncios)	AdGuard (विज्ञापन रोकता है)	AdGuard (දැන්වීම් අවහිර කරයි)	AdGuard (يحظر الإعلانات)
 AdsBypasser: skip waiting pages	AdsBypasser: saltar páginas de espera	AdsBypasser: प्रतीक्षा पेज छोड़ें	AdsBypasser: රැඳී සිටින පිටු මඟ හරින්න	AdsBypasser: تخطي صفحات الانتظار
 Advanced options	Opciones avanzadas	उन्नत विकल्प	උසස් විකල්ප	خيارات متقدمة
+ALL	TODO	सभी	සියල්ල	الكل
 All	Todas	सभी	සියල්ල	الكل
+All scripts are up to date	Todos los scripts están al día	सभी स्क्रिप्ट नवीनतम हैं	සියලු ස්ක්‍රිප්ට් යාවත්කාලීනයි	كل النصوص محدّثة
 Allow	Permitir	अनुमति दें	ඉඩ දෙන්න	سماح
-Allow DownShark to install apps, then tap Update again	Permite que DownShark instale aplicaciones y vuelve a tocar Actualizar	DownShark को ऐप इंस्टॉल करने की अनुमति दें, फिर दोबारा अपडेट दबाएँ	DownShark හට යෙදුම් ස්ථාපනයට ඉඩ දී, නැවත යාවත්කාලීන කරන්න ඔබන්න	اسمح لـ DownShark بتثبيت التطبيقات، ثم اضغط تحديث مرة أخرى
 Allow alarms	Permitir alarmas	अलार्म की अनुमति दें	එලාම් සඳහා ඉඩ දෙන්න	السماح بالمنبهات
+Allow installing	Permitir la instalación	इंस्टॉल की अनुमति दें	ස්ථාපනයට ඉඩ දෙන්න	السماح بالتثبيت
 Allow pop-ups that pages open by themselves	Permitir ventanas que las páginas abren solas	पेजों को अपने आप पॉप-अप खोलने दें	පිටු විසින්ම විවෘත කරන උත්පතන සඳහා ඉඩ දෙන්න	السماح بالنوافذ التي تفتحها الصفحات تلقائيا
 Allow third-party cookies	Permitir cookies de terceros	तृतीय-पक्ष कुकी की अनुमति दें	තෙවන පාර්ශ්ව කුකී සඳහා ඉඩ දෙන්න	السماح بملفات ارتباط الجهات الخارجية
+Allow this script to connect?	¿Permitir que este script se conecte?	इस स्क्रिप्ट को जुड़ने दें?	මෙම ස්ක්‍රිප්ට් එකට සම්බන්ධ වීමට ඉඩ දෙන්නද?	السماح لهذا النص بالاتصال؟
 Also delete the downloaded files	Eliminar también los archivos descargados	डाउनलोड की गई फ़ाइलें भी हटाएँ	බාගත් ගොනු ද මකන්න	حذف الملفات المنزّلة أيضًا
 Also retry when the server says the file is gone (uses more data)	Reintentar también cuando el servidor diga que el archivo ya no existe (usa más datos)	सर्वर फ़ाइल न होने की बात कहे तब भी फिर कोशिश करें (अधिक डेटा लगता है)	ගොනුව නැති බව සේවාදායකය පැවසුවත් නැවත උත්සාහ කරන්න (වැඩි දත්ත භාවිත වේ)	أعد المحاولة أيضًا عندما يقول الخادم إن الملف غير موجود (يستهلك بيانات أكثر)
+and more	y más	और भी	සහ තවත්	والمزيد
 Android cannot send a user name to a SOCKS5 proxy for web pages, only for downloads. If your proxy needs a login, use an HTTP proxy to browse.	Android no puede enviar un nombre de usuario a un proxy SOCKS5 para páginas web, solo para descargas. Si tu proxy requiere inicio de sesión, usa un proxy HTTP para navegar.	Android वेब पेजों के लिए SOCKS5 प्रॉक्सी को उपयोगकर्ता नाम नहीं भेज सकता, केवल डाउनलोड के लिए। यदि आपके प्रॉक्सी को लॉगिन चाहिए, तो ब्राउज़ करने के लिए HTTP प्रॉक्सी का उपयोग करें।	වෙබ් පිටු සඳහා SOCKS5 ප්‍රොක්සියකට පරිශීලක නාමයක් යැවීමට Android ට නොහැක, බාගැනීම් සඳහා පමණි. ඔබේ ප්‍රොක්සියට පිවිසුමක් අවශ්‍ය නම්, පිරික්සීමට HTTP ප්‍රොක්සියක් භාවිත කරන්න.	لا يستطيع Android إرسال اسم مستخدم إلى وكيل SOCKS5 لصفحات الويب، بل للتنزيلات فقط. إذا كان الوكيل يتطلب تسجيل الدخول فاستخدم وكيل HTTP للتصفح.
 Android does not allow this app to start at an exact time yet. Without it, a notification stays visible while downloads wait.	Android aún no permite que esta aplicación se inicie a una hora exacta. Sin ello, una notificación permanece visible mientras las descargas esperan.	Android अभी इस ऐप को ठीक समय पर शुरू होने की अनुमति नहीं देता। इसके बिना, डाउनलोड के इंतज़ार के दौरान एक सूचना दिखती रहती है।	නියමිත වේලාවට ආරම්භ වීමට Android තවම මෙම යෙදුමට ඉඩ නොදේ. එය නොමැතිව, බාගැනීම් රැඳී සිටින අතර දැනුම්දීමක් පෙන්වයි.	لا يسمح Android لهذا التطبيق بالبدء في وقت محدد بعد. بدون ذلك يبقى إشعار ظاهرًا أثناء انتظار التنزيلات.
 Appearance	Apariencia	रूप-रंग	පෙනුම	المظهر
@@ -53,8 +60,8 @@ Browser settings	Ajustes del navegador	ब्राउज़र सेटिं�
 Cancel	Cancelar	रद्द करें	අවලංගු කරන්න	إلغاء
 Cannot download	No se puede descargar	डाउनलोड नहीं हो सकता	බාගත නොහැක	لا يمكن التنزيل
 Change settings	Cambiar ajustes	सेटिंग बदलें	සැකසුම් වෙනස් කරන්න	تغيير الإعدادات
+Change the clipboard	Cambiar el portapapeles	क्लिपबोर्ड बदलना	පසුරු පුවරුව වෙනස් කිරීම	تغيير الحافظة
 Check for updates	Buscar actualizaciones	अपडेट जाँचें	යාවත්කාලීන පරීක්ෂා කරන්න	التحقق من وجود تحديثات
-Check for updates every day	Buscar actualizaciones cada día	हर दिन अपडेट जाँचें	දිනපතා යාවත්කාලීන පරීක්ෂා කරන්න	التحقق من التحديثات يوميًا
 Checking	Comprobando	जाँच हो रही है	පරීක්ෂා කරමින්	جار الفحص
 Checking files	Comprobando archivos	फ़ाइलें जाँची जा रही हैं	ගොනු පරීක්ෂා කරමින්	جار فحص الملفات
 Checksum (MD5, SHA-1, SHA-256)	Suma de comprobación (MD5, SHA-1, SHA-256)	चेकसम (MD5, SHA-1, SHA-256)	පරීක්ෂා එකතුව (MD5, SHA-1, SHA-256)	المجموع الاختباري (MD5, SHA-1, SHA-256)
@@ -81,19 +88,21 @@ Continue	Continuar	जारी रखें	ඉදිරියට	متابعة
 Copy download link	Copiar enlace de descarga	डाउनलोड लिंक कॉपी करें	බාගැනීමේ සබැඳිය පිටපත් කරන්න	نسخ رابط التنزيل
 Copy image link	Copiar enlace de la imagen	चित्र लिंक कॉपी करें	රූප සබැඳිය පිටපත් කරන්න	نسخ رابط الصورة
 Copy link	Copiar enlace	लिंक कॉपी करें	සබැඳිය පිටපත් කරන්න	نسخ الرابط
+Copy password	Copiar contraseña	पासवर्ड कॉपी करें	මුරපදය පිටපත් කරන්න	نسخ كلمة المرور
 Could not check for updates: {}	No se pudo buscar actualizaciones: {}	अपडेट जाँचे नहीं जा सके: {}	යාවත්කාලීන පරීක්ෂා කළ නොහැකි විය: {}	تعذّر التحقق من التحديثات: {}
 Could not reach that link	No se pudo abrir ese enlace	उस लिंक तक नहीं पहुँच सके	එම සබැඳියට පිවිසිය නොහැකි විය	تعذر الوصول إلى الرابط
 Could not read the file	No se pudo leer el archivo	फ़ाइल पढ़ी नहीं जा सकी	ගොනුව කියවිය නොහැකි විය	تعذرت قراءة الملف
 Could not save the file	No se pudo guardar el archivo	फ़ाइल सहेजी नहीं जा सकी	ගොනුව සුරැකිය නොහැකි විය	تعذر حفظ الملف
 Could not update the filters: {}	No se pudieron actualizar los filtros: {}	फ़िल्टर अपडेट नहीं हो सके: {}	පෙරහන් යාවත්කාලීන කළ නොහැකි විය: {}	تعذّر تحديث عوامل التصفية: {}
 Create backup	Crear copia	बैकअप बनाएँ	උපස්ථයක් සාදන්න	إنشاء نسخة
-DOWNLOADING	DESCARGANDO	डाउनलोड हो रहे	බාගැනෙමින්	قيد التنزيل
 Dark	Oscuro	गहरा	අඳුරු	داكن
 Darken web pages in dark mode	Oscurecer páginas web en modo oscuro	डार्क मोड में वेब पेज गहरे करें	අඳුරු ප්‍රකාරයේදී වෙබ් පිටු අඳුරු කරන්න	تعتيم صفحات الويب في الوضع الداكن
 Delete	Eliminar	हटाएँ	මකන්න	حذف
 Delete file	Eliminar archivo	फ़ाइल हटाएँ	ගොනුව මකන්න	حذف الملف
 Delete?	¿Eliminar?	हटाएँ?	මකන්නද?	حذف؟
 Desktop site	Versión de escritorio	डेस्कटॉप साइट	ඩෙස්ක්ටොප් අඩවිය	موقع سطح المكتب
+DNS service	Servicio DNS	DNS सेवा	DNS සේවාව	خدمة DNS
+DNS turns a website name into its address. With this, your internet provider cannot read or block those questions. It only works inside DownShark and needs no VPN.	El DNS convierte el nombre de un sitio en su dirección. Así tu proveedor de internet no puede leer ni bloquear esas consultas. Solo funciona dentro de DownShark y no necesita VPN.	DNS वेबसाइट के नाम को उसके पते में बदलता है। इससे आपका इंटरनेट प्रदाता वे सवाल पढ़ या रोक नहीं सकता। यह केवल DownShark में काम करता है और VPN नहीं चाहिए।	DNS වෙබ් අඩවි නමක් එහි ලිපිනයට හරවයි. මෙය භාවිතයෙන් ඔබේ අන්තර්ජාල සැපයුම්කරුට එම විමසීම් කියවීමට හෝ අවහිර කිරීමට නොහැක. එය DownShark තුළ පමණක් ක්‍රියා කරන අතර VPN අවශ්‍ය නැත.	يحوّل DNS اسم الموقع إلى عنوانه. بهذا لا يستطيع مزود الإنترنت قراءة هذه الطلبات أو حظرها. يعمل داخل DownShark فقط ولا يحتاج إلى VPN.
 Do not save the new file	No guardar el archivo nuevo	नई फ़ाइल न सहेजें	නව ගොනුව සුරකින්න එපා	عدم حفظ الملف الجديد
 Documents	Documentos	दस्तावेज़	ලේඛන	مستندات
 Download	Descargar	डाउनलोड करें	බාගන්න	تنزيل
@@ -108,10 +117,16 @@ Download location	Ubicación de descarga	डाउनलोड स्थान	�
 Download started	Descarga iniciada	डाउनलोड शुरू हुआ	බාගැනීම ආරම්භ විය	بدأ التنزيل
 Download stream	Descargar vídeo en línea	स्ट्रीम डाउनलोड करें	ප්‍රවාහය බාගන්න	تنزيل البث
 Download {}	Descargar {}	{} डाउनलोड करें	බාගන්න {}	تنزيل {}
+DOWNLOADING	DESCARGANDO	डाउनलोड हो रहे	බාගැනෙමින්	قيد التنزيل
+Downloading	Descargando	डाउनलोड हो रहा है	බාගනිමින්	جارٍ التنزيل
 Downloads	Descargas	डाउनलोड	බාගැනීම්	التنزيلات
 Downloads at the same time: {}	Descargas a la vez: {}	एक साथ डाउनलोड: {}	එකවර බාගැනීම්: {}	التنزيلات المتزامنة: {}
-ERROR	ERROR	त्रुटि	දෝෂ	خطأ
+Downloads {}, then Android asks to install	Descarga {} y luego Android pide instalar	{} डाउनलोड करता है, फिर Android इंस्टॉल के लिए पूछता है	{} බාගෙන, පසුව Android ස්ථාපනයට අසයි	ينزّل {} ثم يطلب أندرويد التثبيت
+DownShark {} is ready	DownShark {} está listo	DownShark {} तैयार है	DownShark {} සූදානම්	DownShark {} جاهز
+DownShark {} is the latest. New versions show here as soon as they are out.	DownShark {} es la última. Las versiones nuevas aparecen aquí en cuanto salen.	DownShark {} नवीनतम है। नए संस्करण आते ही यहाँ दिखेंगे।	DownShark {} නවතම අනුවාදයයි. නව අනුවාද නිකුත් වූ විගස මෙහි පෙන්වයි.	DownShark {} هو الأحدث. تظهر الإصدارات الجديدة هنا فور صدورها.
 Edit bookmark	Editar marcador	बुकमार्क बदलें	පිටු සලකුණ සංස්කරණය	تعديل الإشارة
+ERROR	ERROR	त्रुटि	දෝෂ	خطأ
+Everything that changed in this version	Todo lo que cambió en esta versión	इस संस्करण में जो कुछ बदला	මෙම අනුවාදයේ වෙනස් වූ සියල්ල	كل ما تغيّر في هذا الإصدار
 Export	Exportar	निर्यात करें	නිර්යාත	تصدير
 Export links	Exportar enlaces	लिंक निर्यात करें	සබැඳි නිර්යාත කරන්න	تصدير الروابط
 Extension	Extensión	एक्सटेंशन	දිගුව	الامتداد
@@ -119,7 +134,6 @@ Extra filter list address (optional)	Dirección de una lista de filtros adiciona
 Extra headers, Name: value	Cabeceras extra, Nombre: valor	अतिरिक्त हेडर, नाम: मान	අමතර ශීර්ෂ, නම: අගය	ترويسات إضافية، الاسم: القيمة
 Extra trackers	Rastreadores adicionales	अतिरिक्त ट्रैकर	අමතර ට්‍රැකර්	متتبعات إضافية
 Extracting the sound…	Extrayendo el sonido…	ध्वनि निकाली जा रही है…	ශබ්දය වෙන් කරමින්…	جار استخراج الصوت…
-FINISHED	TERMINADAS	पूर्ण	නිම වූ	المكتملة
 Failed	Con error	विफल	අසාර්ථක	فشل
 Failed downloads	Descargas con error	विफल डाउनलोड	අසාර්ථක බාගැනීම්	التنزيلات الفاشلة
 Fewer options	Menos opciones	कम विकल्प	අඩු විකල්ප	خيارات أقل
@@ -130,11 +144,16 @@ Filter, for example 1080 or .pdf	Filtro, por ejemplo 1080 o .pdf	फ़िल्
 Filters updated	Filtros actualizados	फ़िल्टर अपडेट हो गए	පෙරහන් යාවත්කාලීන කළා	تم تحديث عوامل التصفية
 Find in page	Buscar en la página	पेज में खोजें	පිටුවේ සොයන්න	بحث في الصفحة
 Find people without a tracker (DHT and local network)	Buscar usuarios sin tracker (DHT y red local)	ट्रैकर के बिना लोगों को खोजें (DHT और स्थानीय नेटवर्क)	ට්‍රැකරයක් නැතිව පුද්ගලයින් සොයන්න (DHT සහ දේශීය ජාලය)	البحث عن أشخاص بدون متتبع (DHT والشبكة المحلية)
+Find scripts	Buscar scripts	स्क्रिप्ट खोजें	ස්ක්‍රිප්ට් සොයන්න	البحث عن نصوص
+FINISHED	TERMINADAS	पूर्ण	නිම වූ	المكتملة
 Finished	Terminadas	पूरे हुए	නිම වූ	مكتمل
 Finished downloads	Descargas terminadas	पूरे हुए डाउनलोड	නිම වූ බාගැනීම්	التنزيلات المكتملة
 Folder	Carpeta	फ़ोल्डर	ෆෝල්ඩරය	المجلد
 For sites that ask for a user name and password in a pop-up, such as file hosts.	Para sitios que piden usuario y contraseña en una ventana emergente, como los de alojamiento de archivos.	उन साइटों के लिए जो पॉप-अप में उपयोगकर्ता नाम और पासवर्ड माँगती हैं, जैसे फ़ाइल होस्ट।	ගොනු සත්කාරක වැනි, උත්පතන කවුළුවකින් පරිශීලක නාමය සහ මුරපදය ඉල්ලන අඩවි සඳහා.	للمواقع التي تطلب اسم المستخدم وكلمة المرور في نافذة منبثقة، مثل مواقع استضافة الملفات.
+For sites that keep the picture and the sound in two files. You get one video.	Para sitios que guardan la imagen y el sonido en dos archivos. Obtienes un solo vídeo.	उन साइटों के लिए जो चित्र और ध्वनि दो फ़ाइलों में रखती हैं। आपको एक वीडियो मिलता है।	රූපය සහ හඬ ගොනු දෙකක තබන අඩවි සඳහා. ඔබට එක් වීඩියෝවක් ලැබේ.	للمواقع التي تحفظ الصورة والصوت في ملفين. تحصل على فيديو واحد.
 Forward	Adelante	आगे	ඉදිරියට	للأمام
+From file	Desde archivo	फ़ाइल से	ගොනුවෙන්	من ملف
+From link	Desde enlace	लिंक से	සබැඳියෙන්	من رابط
 From {}	Desde {}	{} से	{} සිට	من {}
 General settings	Ajustes generales	सामान्य सेटिंग	පොදු සැකසුම්	الإعدادات العامة
 Get it	Descargar	डाउनलोड करें	බාගන්න	تنزيل
@@ -142,16 +161,28 @@ Getting the torrent engine	Obteniendo el motor de torrents	टॉरेंट �
 Grab links from site	Extraer enlaces del sitio	साइट से लिंक लें	අඩවියෙන් සබැඳි ගන්න	جلب الروابط من الموقع
 Green	Verde	हरा	කොළ	أخضر
 Grey	Gris	धूसर	අළු	رمادي
+Hidden parts	Partes ocultas	छिपे हुए हिस्से	සැඟවූ කොටස්	الأجزاء المخفية
+Hidden. You can bring it back in Site settings.	Oculto. Puedes recuperarlo en Ajustes del sitio.	छिपा दिया गया। साइट सेटिंग में वापस ला सकते हैं।	සැඟවිණි. අඩවි සැකසුම් තුළින් එය ආපසු ගෙන ආ හැක.	تم الإخفاء. يمكنك إعادته من إعدادات الموقع.
+Hide	Ocultar	छिपाएँ	සඟවන්න	إخفاء
+Hide part of the page	Ocultar parte de la página	पेज का हिस्सा छिपाएँ	පිටුවේ කොටසක් සඟවන්න	إخفاء جزء من الصفحة
 History	Historial	इतिहास	ඉතිහාසය	السجل
 Home page	Página de inicio	होम पेज	මුල් පිටුව	الصفحة الرئيسية
 Ignore the daily schedule and battery rules	Ignorar el horario y las reglas de batería	दैनिक समय और बैटरी नियम न मानें	දෛනික කාලසටහන සහ බැටරි රීති නොසලකන්න	تجاهل الجدول اليومي وقواعد البطارية
 Images	Imágenes	चित्र	රූප	صور
 Import cookies.txt	Importar cookies.txt	cookies.txt आयात करें	cookies.txt ආයාත කරන්න	استيراد cookies.txt
 Import links from file	Importar enlaces de un archivo	फ़ाइल से लिंक आयात करें	ගොනුවකින් සබැඳි ආයාත කරන්න	استيراد الروابط من ملف
+In {}	En {}	{} में	{} හි	في {}
+Install now	Instalar ahora	अभी इंस्टॉल करें	දැන් ස්ථාපනය කරන්න	ثبّت الآن
+Install userscript?	¿Instalar el script?	स्क्रिप्ट इंस्टॉल करें?	ස්ක්‍රිප්ට් එක ස්ථාපනය කරන්නද?	تثبيت النص؟
+It can also	También puede	यह ये भी कर सकती है	එයට මේවාද කළ හැක	ويمكنه أيضًا
+It opens sites that are blocked by name only. Your provider can still see which site you connect to. Torrents do not use it.	Abre sitios bloqueados solo por nombre. Tu proveedor aún puede ver a qué sitio te conectas. Los torrents no lo usan.	यह केवल नाम से रोकी गई साइटें खोलता है। आपका प्रदाता फिर भी देख सकता है कि आप किस साइट से जुड़ते हैं। टोरेंट इसका उपयोग नहीं करते।	නමින් පමණක් අවහිර කළ අඩවි එයින් විවෘත වේ. ඔබ සම්බන්ධ වන අඩවිය සැපයුම්කරුට තවමත් දැකිය හැක. ටොරන්ට් එය භාවිත නොකරයි.	يفتح المواقع المحظورة بالاسم فقط. لا يزال مزودك يرى الموقع الذي تتصل به. التورنت لا يستخدمه.
+Join video and sound	Unir vídeo y sonido	वीडियो और ध्वनि जोड़ें	වීඩියෝව සහ හඬ එක් කරන්න	دمج الفيديو والصوت
+Join with a sound link	Unir con un enlace de sonido	ध्वनि लिंक के साथ जोड़ें	හඬ සබැඳියක් සමඟ එක් කරන්න	دمج مع رابط صوت
 Keep both, add a number	Guardar ambos con un número	दोनों रखें, संख्या जोड़ें	දෙකම තබා අංකයක් එක් කරන්න	الاحتفاظ بالاثنين مع رقم
 Keep file	Conservar archivo	फ़ाइल रखें	ගොනුව තබා ගන්න	الاحتفاظ بالملف
 Keep sharing until this % is uploaded (0 = stop when finished)	Compartir hasta subir este % (0 = parar al terminar)	इतना % अपलोड होने तक साझा करें (0 = पूरा होने पर रुकें)	මෙම % උඩුගත වන තුරු බෙදාගන්න (0 = නිම වූ විට නවතින්න)	الاستمرار في المشاركة حتى رفع هذه النسبة (0 = التوقف عند الانتهاء)
 Language	Idioma	भाषा	භාෂාව	اللغة
+Larger	Más grande	बड़ा	විශාල	أكبر
 Largest first	Más grandes primero	सबसे बड़े पहले	විශාලම මුලින්	الأكبر أولا
 Later	Más tarde	बाद में	පසුව	لاحقًا
 Licences	Licencias	लाइसेंस	බලපත්‍ර	التراخيص
@@ -160,9 +191,17 @@ Link in clipboard	Enlace en el portapapeles	क्लिपबोर्ड म�
 Link pattern	Patrón del enlace	लिंक पैटर्न	සබැඳි රටාව	نمط الرابط
 Links from clipboard	Enlaces del portapapeles	क्लिपबोर्ड से लिंक	පසුරු පුවරුවේ සබැඳි	روابط من الحافظة
 Links on this page	Enlaces de esta página	इस पेज के लिंक	මෙම පිටුවේ සබැඳි	روابط هذه الصفحة
+Load data from any website, with your cookies	Cargar datos de cualquier sitio, con tus cookies	किसी भी वेबसाइट से आपकी कुकी के साथ डेटा लाना	ඔබේ කුකී සමඟ ඕනෑම අඩවියකින් දත්ත ගැනීම	تحميل بيانات من أي موقع مع ملفات تعريف الارتباط
+Load data from websites you allow, with your cookies	Cargar datos de los sitios que permitas, con tus cookies	आपकी अनुमति वाली वेबसाइटों से कुकी के साथ डेटा लाना	ඔබ ඉඩ දෙන අඩවිවලින් ඔබේ කුකී සමඟ දත්ත ගැනීම	تحميل بيانات من المواقع التي تسمح بها مع ملفات تعريف الارتباط
+Load data, with your cookies, from: {}	Cargar datos, con tus cookies, de: {}	आपकी कुकी के साथ यहाँ से डेटा लाना: {}	ඔබේ කුකී සමඟ මෙතැනින් දත්ත ගැනීම: {}	تحميل بيانات مع ملفات تعريف الارتباط من: {}
+Lock saved logins	Bloquear accesos guardados	सहेजे गए लॉगिन लॉक करें	සුරැකි පිවිසුම් අගුළු දමන්න	قفل بيانات الدخول المحفوظة
+Lock with fingerprint or screen lock	Bloquear con huella o bloqueo de pantalla	फ़िंगरप्रिंट या स्क्रीन लॉक से लॉक करें	ඇඟිලි සලකුණ හෝ තිර අගුලෙන් අගුළු දමන්න	القفل بالبصمة أو قفل الشاشة
+Look for updates	Buscar actualizaciones	अपडेट खोजें	යාවත්කාලීන සොයන්න	البحث عن تحديثات
 Looking for people who share this torrent. You can wait for the file list, or download everything now.	Buscando a quienes comparten este torrent. Puedes esperar la lista o descargar todo ya.	यह टोरेंट साझा करने वालों को खोजा जा रहा है। सूची की प्रतीक्षा करें या अभी सब डाउनलोड करें।	මෙම ටොරන්ට් බෙදාගන්නන් සොයමින්. ගොනු ලැයිස්තුව එන තුරු රැඳෙන්න, නැතහොත් දැන්ම සියල්ල බාගන්න.	جار البحث عمن يشاركون هذا التورنت. يمكنك انتظار قائمة الملفات أو تنزيل الكل الآن.
 Looking for the file list	Buscando la lista de archivos	फ़ाइल सूची खोजी जा रही है	ගොනු ලැයිස්තුව සොයමින්	جار البحث عن قائمة الملفات
+Looking for updates	Buscando actualizaciones	अपडेट खोजे जा रहे हैं	යාවත්කාලීන සොයමින්	جارٍ البحث عن تحديثات
 Made by	Hecho por	निर्माता	නිර්මාණය	من إعداد
+Manage userscripts	Gestionar scripts	स्क्रिप्ट प्रबंधित करें	ස්ක්‍රිප්ට් කළමනාකරණය	إدارة النصوص
 Minutes between restarts	Minutos entre reintentos	दोबारा प्रयास के बीच मिनट	නැවත උත්සාහ අතර මිනිත්තු	الدقائق بين المحاولات
 Mirror links, one per line	Enlaces espejo, uno por línea	मिरर लिंक, हर पंक्ति में एक	විකල්ප සබැඳි, පේළියකට එකක්	روابط بديلة، واحد في كل سطر
 More options	Más opciones	और विकल्प	තවත් විකල්ප	خيارات أكثر
@@ -185,6 +224,8 @@ No downloads yet. Open a page with a video, or paste a link above.	Aún no hay d
 No history	Sin historial	कोई इतिहास नहीं	ඉතිහාසයක් නැත	لا يوجد سجل
 No links found	No se encontraron enlaces	कोई लिंक नहीं मिला	සබැඳි හමු නොවීය	لم يتم العثور على روابط
 No proxy	Sin proxy	कोई प्रॉक्सी नहीं	ප්‍රොක්සි නැත	بدون وكيل
+No userscript runs here	Aquí no funciona ningún script	यहाँ कोई स्क्रिप्ट नहीं चलती	මෙහි ස්ක්‍රිප්ට් ක්‍රියාත්මක නොවේ	لا يعمل أي نص هنا
+No userscripts yet. Open a script on greasyfork.org and tap Install there.	Aún no hay scripts. Abre uno en greasyfork.org y toca Instalar allí.	अभी कोई स्क्रिप्ट नहीं। greasyfork.org पर स्क्रिप्ट खोलें और वहाँ Install छुएँ।	තවම ස්ක්‍රිප්ට් නැත. greasyfork.org හි ස්ක්‍රිප්ට් එකක් විවෘත කර එහි Install තට්ටු කරන්න.	لا توجد نصوص بعد. افتح نصًا على greasyfork.org وانقر Install هناك.
 Not enough free storage	No hay espacio suficiente	पर्याप्त खाली जगह नहीं	ප්‍රමාණවත් ඉඩ නැත	لا توجد مساحة كافية
 Nothing matches this filter.	Nada coincide con este filtro.	इस फ़िल्टर से कुछ मेल नहीं खाता।	මෙම පෙරහනට ගැළපෙන කිසිවක් නැත.	لا شيء يطابق هذه التصفية.
 Nothing to export	Nada que exportar	निर्यात के लिए कुछ नहीं	නිර්යාත කිරීමට කිසිවක් නැත	لا شيء للتصدير
@@ -193,8 +234,10 @@ Notifications	Notificaciones	सूचनाएँ	දැනුම්දීම�
 Number	Número	संख्या	අංකය	رقم
 Number of downloads: {}	Número de descargas: {}	डाउनलोड की संख्या: {}	බාගැනීම් ගණන: {}	عدد التنزيلات: {}
 Number of parts: {}	Número de partes: {}	भागों की संख्या: {}	කොටස් ගණන: {}	عدد الأجزاء: {}
-OK	Aceptar	ठीक है	හරි	حسنا
+Off	Desactivado	बंद	අක්‍රිය	إيقاف
+Offer downloads	Ofrecer descargas	डाउनलोड पेश करना	බාගැනීම් යෝජනා කිරීම	عرض تنزيلات
 Offer links copied to the clipboard	Ofrecer los enlaces copiados	कॉपी किए गए लिंक सुझाएँ	පිටපත් කළ සබැඳි යෝජනා කරන්න	اقتراح الروابط المنسوخة
+OK	Aceptar	ठीक है	හරි	حسنا
 Oldest first	Más antiguas primero	पुराने पहले	පැරණිම මුලින්	الأقدم أولا
 Only download during set hours	Descargar solo en ciertas horas	केवल तय समय में डाउनलोड करें	නියමිත වේලාවන්හි පමණක් බාගන්න	التنزيل في ساعات محددة فقط
 Only download while charging	Descargar solo mientras carga	केवल चार्जिंग के दौरान डाउनलोड करें	ආරෝපණය වන විට පමණක් බාගන්න	التنزيل أثناء الشحن فقط
@@ -205,11 +248,15 @@ Open anyway	Abrir de todos modos	फिर भी खोलें	කෙසේ �
 Open in background	Abrir en segundo plano	पृष्ठभूमि में खोलें	පසුබිමේ විවෘත කරන්න	فتح في الخلفية
 Open in new tab	Abrir en pestaña nueva	नए टैब में खोलें	නව පටිත්තක විවෘත කරන්න	فتح في لسان جديد
 Open in private tab	Abrir en pestaña privada	निजी टैब में खोलें	පෞද්ගලික පටිත්තක විවෘත කරන්න	فتح في لسان خاص
+Open new tabs	Abrir pestañas nuevas	नए टैब खोलना	නව ටැබ් විවෘත කිරීම	فتح علامات تبويب جديدة
+Open saved logins	Abrir accesos guardados	सहेजे गए लॉगिन खोलें	සුරැකි පිවිසුම් විවෘත කරන්න	فتح بيانات الدخول المحفوظة
 Open source page	Abrir la página de origen	मूल पेज खोलें	මූල පිටුව විවෘත කරන්න	فتح صفحة المصدر
 Open torrent file	Abrir archivo torrent	टोरेंट फ़ाइल खोलें	ටොරන්ට් ගොනුව විවෘත කරන්න	فتح ملف تورنت
+Opens Android's installer to finish	Abre el instalador de Android para terminar	पूरा करने के लिए Android इंस्टॉलर खोलता है	අවසන් කිරීමට Android ස්ථාපකය විවෘත කරයි	يفتح مثبّت أندرويد للإنهاء
 Options	Opciones	विकल्प	විකල්ප	الخيارات
 Orange	Naranja	नारंगी	තැඹිලි	برتقالي
 Other	Otros	अन्य	වෙනත්	أخرى
+Other address	Otra dirección	दूसरा पता	වෙනත් ලිපිනයක්	عنوان آخر
 Password	Contraseña	पासवर्ड	මුරපදය	كلمة المرور
 Password manager	Gestor de contraseñas	पासवर्ड प्रबंधक	මුරපද කළමනාකරු	مدير كلمات المرور
 Paste a fresh link to the same file. Progress is kept if the server confirms it is unchanged.	Pega un enlace nuevo al mismo archivo. El progreso se conserva si el servidor confirma que no cambió.	उसी फ़ाइल का नया लिंक चिपकाएँ। सर्वर पुष्टि करे कि फ़ाइल वही है तो प्रगति बनी रहेगी।	එම ගොනුවේම නව සබැඳියක් අලවන්න. ගොනුව වෙනස් නොවූ බව සේවාදායකය තහවුරු කළහොත් ප්‍රගතිය රැකේ.	الصق رابطا جديدا للملف نفسه. يُحفظ التقدم إذا أكد الخادم أنه لم يتغير.
@@ -219,12 +266,15 @@ Paused	En pausa	रुका हुआ	විරාම කර ඇත	متوقف 
 Pink	Rosa	गुलाबी	රෝස	وردي
 Pop-up blocked	Ventana emergente bloqueada	पॉप-अप रोका गया	උත්පතනය අවහිර විය	تم حظر نافذة منبثقة
 Port	Puerto	पोर्ट	තොට	المنفذ
+Private DNS	DNS privado	निजी DNS	පුද්ගලික DNS	DNS خاص
+Private DNS is on	El DNS privado está activado	निजी DNS चालू है	පුද්ගලික DNS සක්‍රියයි	تم تشغيل DNS الخاص
 Private tab	Pestaña privada	निजी टैब	පෞද්ගලික ටැබය	علامة تبويب خاصة
 Properties	Propiedades	गुण	ගුණාංග	الخصائص
 Proxy	Proxy	प्रॉक्सी	ප්‍රොක්සි	الوكيل
 Proxy settings	Ajustes del proxy	प्रॉक्सी सेटिंग	ප්‍රොක්සි සැකසුම්	إعدادات الوكيل
 Proxy type	Tipo de proxy	प्रॉक्सी प्रकार	ප්‍රොක්සි වර්ගය	نوع الوكيل
 Purple	Morado	बैंगनी	දම්	بنفسجي
+Quad9 (blocks harmful sites)	Quad9 (bloquea sitios dañinos)	Quad9 (हानिकारक साइटें रोकता है)	Quad9 (හානිකර අඩවි අවහිර කරයි)	Quad9 (يحظر المواقع الضارة)
 Quality	Calidad	गुणवत्ता	ගුණත්වය	الجودة
 Queued	En cola	कतार में	පෝලිමේ	في قائمة الانتظار
 Quick settings	Ajustes rápidos	त्वरित सेटिंग	ක්ෂණික සැකසුම්	إعدادات سريعة
@@ -239,6 +289,8 @@ Remove all	Quitar todo	सभी हटाएँ	සියල්ල ඉවත්
 Remove all finished	Quitar las terminadas	सभी पूर्ण हटाएँ	නිම වූ සියල්ල ඉවත් කරන්න	إزالة كل المكتملة
 Remove finished from list	Quitar terminadas de la lista	पूरे हुए सूची से हटाएँ	නිම වූ ඒවා ලැයිස්තුවෙන් ඉවත් කරන්න	إزالة المكتمل من القائمة
 Remove from scheduler	Quitar del programador	शेड्यूलर से हटाएँ	කාලසටහනෙන් ඉවත් කරන්න	إزالة من المجدول
+Remove the lock	Quitar el bloqueo	लॉक हटाएँ	අගුල ඉවත් කරන්න	إزالة القفل
+Remove this script?	¿Quitar este script?	यह स्क्रिप्ट हटाएँ?	මෙම ස්ක්‍රිප්ට් එක ඉවත් කරන්නද?	إزالة هذا النص؟
 Remove {} from the list only, or delete the file too?	¿Quitar {} solo de la lista o eliminar también el archivo?	{} को केवल सूची से हटाएँ, या फ़ाइल भी मिटाएँ?	{} ලැයිස්තුවෙන් පමණක් ඉවත් කරන්නද, නැතහොත් ගොනුවත් මකන්නද?	إزالة {} من القائمة فقط، أم حذف الملف أيضا؟
 Remove {} from the list only, or delete the files too?	¿Quitar {} solo de la lista o eliminar también los archivos?	{} को केवल सूची से हटाएँ, या फ़ाइलें भी मिटाएँ?	{} ලැයිස්තුවෙන් පමණක් ඉවත් කරන්නද, නැතහොත් ගොනුත් මකන්නද?	إزالة {} من القائمة فقط، أم حذف الملفات أيضا؟
 Rename	Cambiar nombre	नाम बदलें	නම වෙනස් කරන්න	إعادة تسمية
@@ -251,19 +303,26 @@ Resume all	Reanudar todo	सभी जारी रखें	සියල්ල 
 Retries	Reintentos	पुनः प्रयास	නැවත උත්සාහ	إعادة المحاولة
 Retry settings	Ajustes de reintento	पुनः प्रयास सेटिंग	නැවත උත්සාහ සැකසුම්	إعدادات إعادة المحاولة
 Return to downloads	Volver a descargas	डाउनलोड पर लौटें	බාගැනීම් වෙත ආපසු	العودة إلى التنزيلات
-SCHEDULED	PROGRAMADAS	निर्धारित	නියමිත	المجدولة
-SCHEDULER	PROGRAMADOR	शेड्यूलर	කාලසටහන	المجدول
+Runs on	Funciona en	यहाँ चलती है	ක්‍රියාත්මක වන්නේ	يعمل على
 Same as the phone	Igual que el teléfono	फ़ोन जैसा	දුරකථනයේ ආකාරයටම	مثل الهاتف
 Save	Guardar	सहेजें	සුරකින්න	حفظ
 Save history	Guardar historial	इतिहास सहेजें	ඉතිහාසය සුරකින්න	حفظ السجل
 Save my list	Guardar mi lista	मेरी सूची सहेजें	මගේ ලැයිස්තුව සුරකින්න	حفظ قائمتي
 Save sound as file	Guardar el sonido como archivo	ध्वनि को फ़ाइल में सहेजें	ශබ්දය ගොනුවක් ලෙස සුරකින්න	حفظ الصوت كملف
+Save this file?	¿Guardar este archivo?	यह फ़ाइल सहेजें?	මෙම ගොනුව සුරකින්නද?	حفظ هذا الملف؟
 Saved	Guardado	सहेजा गया	සුරකින ලදී	تم الحفظ
+Saved from the page. It is in your downloads.	Guardado desde la página. Está en tus descargas.	पेज से सहेजा गया। यह आपके डाउनलोड में है।	පිටුවෙන් සුරැකිණි. එය ඔබේ බාගැනීම්වල ඇත.	تم الحفظ من الصفحة. تجده في تنزيلاتك.
 Saved {}	Guardado {}	{} सहेजा गया	{} සුරකින ලදී	تم حفظ {}
 Saving also cancels the scheduled start.	Al guardar también se cancela el inicio programado.	सहेजने से निर्धारित शुरुआत भी रद्द हो जाती है।	සුරැකීමෙන් නියමිත ආරම්භය ද අවලංගු වේ.	يؤدي الحفظ أيضًا إلى إلغاء البدء المجدول.
 Saving file	Guardando archivo	फ़ाइल सहेजी जा रही है	ගොනුව සුරකිමින්	جار حفظ الملف
+Saving the file from the page. Keep it open.	Guardando el archivo de la página. Mantenla abierta.	पेज से फ़ाइल सहेजी जा रही है। पेज खुला रखें।	පිටුවෙන් ගොනුව සුරකිමින්. පිටුව විවෘතව තබන්න.	جارٍ حفظ الملف من الصفحة. أبقها مفتوحة.
 Schedule and battery	Horario y batería	समय और बैटरी	කාලසටහන සහ බැටරිය	الجدول والبطارية
+SCHEDULED	PROGRAMADAS	निर्धारित	නියමිත	المجدولة
+SCHEDULER	PROGRAMADOR	शेड्यूलर	කාලසටහන	المجدول
 Scheduler	Programador	शेड्यूलर	කාලසටහන	المجدول
+Script code	Código del script	स्क्रिप्ट कोड	ස්ක්‍රිප්ට් කේතය	شفرة النص
+Script installed	Script instalado	स्क्रिप्ट इंस्टॉल हुई	ස්ක්‍රිප්ට් එක ස්ථාපනය විය	تم تثبيت النص
+Script link	Enlace del script	स्क्रिप्ट लिंक	ස්ක්‍රිප්ට් සබැඳිය	رابط النص
 Search	Buscar	खोजें	සොයන්න	بحث
 Search bookmarks	Buscar marcadores	बुकमार्क खोजें	පිටු සලකුණු සොයන්න	بحث في الإشارات
 Search downloads	Buscar descargas	डाउनलोड खोजें	බාගැනීම් සොයන්න	بحث في التنزيلات
@@ -274,19 +333,29 @@ Select all	Seleccionar todo	सभी चुनें	සියල්ල තෝ�
 Select none	Quitar selección	कुछ न चुनें	කිසිවක් නොතෝරන්න	إلغاء التحديد
 Server	Servidor	सर्वर	සේවාදායකය	الخادم
 Server returned HTTP {}	El servidor respondió HTTP {}	सर्वर ने HTTP {} लौटाया	සේවාදායකය HTTP {} ලබා දුන්නේය	أعاد الخادم HTTP {}
+Set a screen lock on the phone first	Primero configura un bloqueo de pantalla en el teléfono	पहले फ़ोन पर स्क्रीन लॉक लगाएँ	පළමුව දුරකථනයට තිර අගුලක් සකසන්න	اضبط قفل الشاشة على الهاتف أولًا
 Settings	Ajustes	सेटिंग	සැකසුම්	الإعدادات
 Settings search	Buscar en ajustes	सेटिंग खोजें	සැකසුම් සොයන්න	البحث في الإعدادات
 Share	Compartir	साझा करें	බෙදාගන්න	مشاركة
 Share page	Compartir página	पेज साझा करें	පිටුව බෙදාගන්න	مشاركة الصفحة
 Share until % uploaded (empty = stop when finished)	Compartir hasta subir este % (vacío = parar al terminar)	इतना % अपलोड होने तक साझा करें (खाली = पूरा होने पर रुकें)	මෙම % උඩුගත වන තුරු බෙදාගන්න (හිස් = නිම වූ විට නවතින්න)	المشاركة حتى رفع هذه النسبة (فارغ = التوقف عند الانتهاء)
+Show	Mostrar	दिखाएँ	පෙන්වන්න	إظهار
+Show again	Mostrar de nuevo	फिर दिखाएँ	නැවත පෙන්වන්න	إظهار مجددًا
+Show all again	Mostrar todo de nuevo	सब फिर दिखाएँ	සියල්ල නැවත පෙන්වන්න	إظهار الكل مجددًا
 Show links	Ver enlaces	लिंक दिखाएँ	සබැඳි පෙන්වන්න	عرض الروابط
+Show new versions automatically	Mostrar versiones nuevas automáticamente	नए संस्करण अपने आप दिखाएँ	නව අනුවාද ස්වයංක්‍රීයව පෙන්වන්න	إظهار الإصدارات الجديدة تلقائيًا
+Show the password	Mostrar la contraseña	पासवर्ड दिखाएँ	මුරපදය පෙන්වන්න	إظهار كلمة المرور
 Sign in	Iniciar sesión	साइन इन करें	පිවිසෙන්න	تسجيل الدخول
 Site settings	Ajustes del sitio	साइट सेटिंग	අඩවි සැකසුම්	إعدادات الموقع
 Site, for example files.com	Sitio, por ejemplo files.com	साइट, जैसे files.com	අඩවිය, උදා. files.com	الموقع، مثل files.com
 Size	Tamaño	आकार	ප්‍රමාණය	الحجم
+Small scripts that change websites or add functions to them, as in Tampermonkey.	Pequeños scripts que cambian los sitios web o les añaden funciones, como en Tampermonkey.	छोटी स्क्रिप्ट जो वेबसाइट बदलती हैं या उनमें सुविधाएँ जोड़ती हैं, जैसे Tampermonkey में।	වෙබ් අඩවි වෙනස් කරන හෝ ඒවාට කාර්යයන් එක් කරන කුඩා ස්ක්‍රිප්ට්, Tampermonkey හි මෙන්.	نصوص صغيرة تغيّر المواقع أو تضيف إليها وظائف، كما في Tampermonkey.
+Smaller	Más pequeño	छोटा	කුඩා	أصغر
+Some scripts could not be checked	Algunos scripts no se pudieron comprobar	कुछ स्क्रिप्ट जाँची नहीं जा सकीं	සමහර ස්ක්‍රිප්ට් පරීක්ෂා කළ නොහැකි විය	تعذر فحص بعض النصوص
 Sort	Ordenar	क्रमबद्ध करें	පෙළගස්වන්න	ترتيب
 Sort files into folders by type	Ordenar archivos en carpetas por tipo	फ़ाइलें प्रकार के अनुसार फ़ोल्डर में रखें	ගොනු වර්ගය අනුව ෆෝල්ඩරවලට වෙන් කරන්න	ترتيب الملفات في مجلدات حسب النوع
 Sound and vibration	Sonido y vibración	ध्वनि और कंपन	ශබ්දය සහ කම්පනය	الصوت والاهتزاز
+Sound link	Enlace de sonido	ध्वनि लिंक	හඬ සබැඳිය	رابط الصوت
 Sound only	Solo sonido	केवल ध्वनि	ශබ්දය පමණක්	الصوت فقط
 Speed limit (KB/s, empty = none)	Límite de velocidad (KB/s, vacío = sin límite)	गति सीमा (KB/s, खाली = कोई नहीं)	වේග සීමාව (KB/s, හිස් = නැත)	حد السرعة (KB/s، فارغ = بلا حد)
 Start	Iniciar	शुरू करें	අරඹන්න	بدء
@@ -298,23 +367,42 @@ Starts in {}	Empieza en {}	{} में शुरू होगा	{} කින�
 Stay here	Quedarse aquí	यहीं रहें	මෙහි රැඳී සිටින්න	البقاء هنا
 Stop below battery percent (0 = off): {}	Parar por debajo de este % de batería (0 = no): {}	इस बैटरी % से नीचे रुकें (0 = बंद): {}	බැටරි % මෙයට අඩු වූ විට නවතින්න (0 = අක්‍රිය): {}	التوقف تحت نسبة البطارية (0 = إيقاف): {}
 Subtitles (saved as .srt)	Subtítulos (se guardan como .srt)	उपशीर्षक (.srt में सहेजे जाते हैं)	උපසිරැසි (.srt ලෙස සුරැකේ)	الترجمات (تحفظ بصيغة .srt)
+Tap a part of the page first	Primero toca una parte de la página	पहले पेज का कोई हिस्सा छुएँ	පළමුව පිටුවේ කොටසක් තට්ටු කරන්න	انقر أولًا على جزء من الصفحة
+Tap the part of the page you want to hide	Toca la parte de la página que quieres ocultar	पेज का जो हिस्सा छिपाना है उसे छुएँ	සැඟවිය යුතු පිටුවේ කොටස තට්ටු කරන්න	انقر على الجزء الذي تريد إخفاءه من الصفحة
 Tell me when a download fails	Avisar si falla una descarga	डाउनलोड विफल होने पर बताएँ	බාගැනීමක් අසාර්ථක වූ විට දන්වන්න	أخبرني عند فشل تنزيل
 Tell me when a download is finished	Avisar al terminar una descarga	डाउनलोड पूरा होने पर बताएँ	බාගැනීමක් නිම වූ විට දන්වන්න	أخبرني عند اكتمال تنزيل
 That is a web page. Opening it in the browser.	Es una página web. Abriéndola en el navegador.	यह वेब पेज है। ब्राउज़र में खोला जा रहा है।	එය වෙබ් පිටුවකි. අතරික්සුවෙන් විවෘත කරමින්.	هذه صفحة ويب. جار فتحها في المتصفح.
+The address must start with https://	La dirección debe empezar por https://	पता https:// से शुरू होना चाहिए	ලිපිනය https:// වලින් ආරම්භ විය යුතුය	يجب أن يبدأ العنوان بـ https://
 The clipboard has no text	El portapapeles no tiene texto	क्लिपबोर्ड में कोई टेक्स्ट नहीं है	පසුරු පුවරුවේ පෙළ නැත	لا يوجد نص في الحافظة
 The file could not be deleted; only the list entry was removed	No se pudo eliminar el archivo; solo se quitó de la lista	फ़ाइल हटाई नहीं जा सकी; केवल सूची से हटाया गया	ගොනුව මැකිය නොහැකි විය; ලැයිස්තුවෙන් පමණක් ඉවත් කළා	تعذر حذف الملف؛ أزيل من القائمة فقط
+The file could not be read	No se pudo leer el archivo	फ़ाइल पढ़ी नहीं जा सकी	ගොනුව කියවිය නොහැකි විය	تعذرت قراءة الملف
 The file could not be renamed	No se pudo cambiar el nombre del archivo	फ़ाइल का नाम बदला नहीं जा सका	ගොනුව නැවත නම් කළ නොහැකි විය	تعذرت إعادة تسمية الملف
 The filters are being loaded.	Se están cargando los filtros.	फ़िल्टर लोड हो रहे हैं।	පෙරහන් පූරණය වෙමින් පවතී.	يجري تحميل عوامل التصفية.
 The link has expired or access was refused (HTTP {})	El enlace caducó o se denegó el acceso (HTTP {})	लिंक समाप्त हो गया या पहुँच नहीं मिली (HTTP {})	සබැඳිය කල් ඉකුත් වී ඇත, නැතහොත් ප්‍රවේශය ප්‍රතික්ෂේප විය (HTTP {})	انتهت صلاحية الرابط أو رُفض الوصول (HTTP {})
+The lock hides this page. Saved logins are still used by themselves on their sites.	El bloqueo oculta esta página. Los accesos guardados se siguen usando solos en sus sitios.	लॉक इस पेज को छिपाता है। सहेजे गए लॉगिन अपनी साइटों पर अपने-आप काम करते रहेंगे।	අගුල මෙම පිටුව සඟවයි. සුරැකි පිවිසුම් ඒවායේ අඩවිවල ස්වයංක්‍රීයව තවමත් භාවිත වේ.	يخفي القفل هذه الصفحة. تظل بيانات الدخول تُستخدم تلقائيًا في مواقعها.
 The page crashed and was closed. Open the tab again to reload it.	La página falló y se cerró. Abre la pestaña de nuevo para recargarla.	पेज क्रैश होकर बंद हो गया। फिर से लोड करने के लिए टैब दोबारा खोलें।	පිටුව බිඳ වැටී වැසුණි. නැවත පූරණය කිරීමට ටැබය යළි විවෘත කරන්න.	تعطلت الصفحة وأُغلقت. افتح علامة التبويب مجددًا لإعادة تحميلها.
+The page gave an empty file	La página entregó un archivo vacío	पेज ने खाली फ़ाइल दी	පිටුව හිස් ගොනුවක් ලබා දුන්නේය	أعطت الصفحة ملفًا فارغًا
+The page no longer has this file. Reload it and try again.	La página ya no tiene este archivo. Recárgala e inténtalo de nuevo.	पेज पर यह फ़ाइल अब नहीं है। पेज फिर लोड करके कोशिश करें।	මෙම ගොනුව තවදුරටත් පිටුවේ නැත. පිටුව නැවත පූරණය කර උත්සාහ කරන්න.	لم يعد هذا الملف في الصفحة. أعد تحميلها وحاول مرة أخرى.
+The page stopped giving the file. Try again and keep the page open.	La página dejó de entregar el archivo. Inténtalo de nuevo y mantén la página abierta.	पेज ने फ़ाइल देना बंद कर दिया। फिर कोशिश करें और पेज खुला रखें।	පිටුව ගොනුව ලබා දීම නැවැත්වීය. පිටුව විවෘතව තබාගෙන නැවත උත්සාහ කරන්න.	توقفت الصفحة عن إرسال الملف. حاول مجددًا وأبقِ الصفحة مفتوحة.
+The script could not be loaded: {}	No se pudo cargar el script: {}	स्क्रिप्ट लोड नहीं हो सकी: {}	ස්ක්‍රිප්ට් එක පූරණය කළ නොහැකි විය: {}	تعذر تحميل النص: {}
+The script does not say on which websites it runs	El script no indica en qué sitios funciona	स्क्रिप्ट नहीं बताती कि वह किन वेबसाइटों पर चलती है	එය ක්‍රියාත්මක වන අඩවි ස්ක්‍රිප්ට් එකේ සඳහන් නොවේ	لا يذكر النص المواقع التي يعمل عليها
+The sound link does not work: {}	El enlace de sonido no funciona: {}	ध्वनि लिंक काम नहीं करता: {}	හඬ සබැඳිය ක්‍රියා නොකරයි: {}	رابط الصوت لا يعمل: {}
+The sound link opens a web page, not a file	El enlace de sonido abre una página web, no un archivo	ध्वनि लिंक फ़ाइल नहीं, वेब पेज खोलता है	හඬ සබැඳිය විවෘත කරන්නේ වෙබ් පිටුවකි, ගොනුවක් නොවේ	رابط الصوت يفتح صفحة ويب وليس ملفًا
 The update failed: {}	La actualización falló: {}	अपडेट विफल रहा: {}	යාවත්කාලීන කිරීම අසාර්ථකයි: {}	فشل التحديث: {}
+The video link does not work: {}	El enlace de vídeo no funciona: {}	वीडियो लिंक काम नहीं करता: {}	වීඩියෝ සබැඳිය ක්‍රියා නොකරයි: {}	رابط الفيديو لا يعمل: {}
+The video link opens a web page, not a file	El enlace de vídeo abre una página web, no un archivo	वीडियो लिंक फ़ाइल नहीं, वेब पेज खोलता है	වීඩියෝ සබැඳිය විවෘත කරන්නේ වෙබ් පිටුවකි, ගොනුවක් නොවේ	رابط الفيديو يفتح صفحة ويب وليس ملفًا
 Theme	Tema	थीम	තේමාව	السمة
+This DNS service does not answer: {}	Este servicio DNS no responde: {}	यह DNS सेवा जवाब नहीं देती: {}	මෙම DNS සේවාව පිළිතුරු නොදේ: {}	خدمة DNS هذه لا تستجيب: {}
 This is not a DownShark backup	Esto no es una copia de seguridad de DownShark	यह DownShark का बैकअप नहीं है	මෙය DownShark උපස්ථයක් නොවේ	هذه ليست نسخة احتياطية من DownShark
+This is not a userscript	Esto no es un script de usuario	यह यूज़रस्क्रिप्ट नहीं है	මෙය පරිශීලක ස්ක්‍රිප්ට් එකක් නොවේ	هذا ليس نص مستخدم
 This link is already in your list.	Este enlace ya está en tu lista.	यह लिंक पहले से सूची में है।	මෙම සබැඳිය දැනටමත් ලැයිස්තුවේ ඇත.	هذا الرابط موجود في قائمتك.
 This month	Este mes	इस महीने	මේ මාසය	هذا الشهر
+This page does not allow it. JavaScript may be turned off.	Esta página no lo permite. JavaScript puede estar desactivado.	यह पेज इसकी अनुमति नहीं देता। JavaScript बंद हो सकता है।	මෙම පිටුව එයට ඉඩ නොදේ. JavaScript අක්‍රිය කර තිබිය හැක.	هذه الصفحة لا تسمح بذلك. قد يكون JavaScript متوقفًا.
 This page tried to open {}, which is on the block list.	Esta página intentó abrir {}, que está en la lista de bloqueo.	इस पेज ने {} खोलने की कोशिश की, जो अवरोध सूची में है।	මෙම පිටුව අවහිර ලැයිස්තුවේ ඇති {} විවෘත කිරීමට උත්සාහ කළා.	حاولت هذه الصفحة فتح {}، وهو موجود في قائمة الحظر.
+This password can no longer be read	Esta contraseña ya no se puede leer	यह पासवर्ड अब पढ़ा नहीं जा सकता	මෙම මුරපදය තවදුරටත් කියවිය නොහැක	لم يعد بالإمكان قراءة كلمة المرور هذه
 This phone cannot open the installer	Este teléfono no puede abrir el instalador	यह फ़ोन इंस्टॉलर नहीं खोल सकता	මෙම දුරකථනයට ස්ථාපකය විවෘත කළ නොහැක	لا يمكن لهذا الهاتف فتح أداة التثبيت
 This phone has no folder picker	Este teléfono no tiene selector de carpetas	इस फ़ोन में फ़ोल्डर चयनकर्ता नहीं है	මෙම දුරකථනයේ ෆෝල්ඩර තේරීමක් නැත	لا يحتوي هذا الهاتف على أداة لاختيار المجلدات
+This script is too long to edit here	Este script es demasiado largo para editarlo aquí	यह स्क्रिप्ट यहाँ बदलने के लिए बहुत लंबी है	මෙම ස්ක්‍රිප්ට් එක මෙහි සංස්කරණයට දිග වැඩිය	هذا النص طويل جدًا للتحرير هنا
 This video is DRM protected and cannot be downloaded	Este vídeo está protegido con DRM y no se puede descargar	यह वीडियो DRM से सुरक्षित है और डाउनलोड नहीं हो सकता	මෙම වීඩියෝව DRM මගින් ආරක්ෂිත බැවින් බාගත නොහැක	هذا الفيديو محمي بنظام DRM ولا يمكن تنزيله
 This week	Esta semana	इस सप्ताह	මේ සතිය	هذا الأسبوع
 This year	Este año	इस वर्ष	මේ වසර	هذا العام
@@ -328,33 +416,46 @@ Torrents need an extra part of 6 MB. It is downloaded only once.	Los torrents ne
 Total speed limit (KB/s, empty = none)	Límite total de velocidad (KB/s, vacío = sin límite)	कुल गति सीमा (KB/s, खाली = कोई नहीं)	මුළු වේග සීමාව (KB/s, හිස් = නැත)	حد السرعة الكلي (KB/s، فارغ = بلا حد)
 Tries per connection problem: {}	Intentos por problema de conexión: {}	कनेक्शन समस्या पर प्रयास: {}	සම්බන්ධතා ගැටලුවකට උත්සාහ: {}	المحاولات لكل مشكلة اتصال: {}
 Trying again in {}	Se reintenta en {}	{} में फिर प्रयास होगा	{} කින් නැවත උත්සාහ කෙරේ	إعادة المحاولة خلال {}
+Turn on Allow from this source, then come back	Activa "Permitir desde esta fuente" y vuelve	"इस स्रोत से अनुमति दें" चालू करें, फिर वापस आएँ	"මෙම මූලාශ්‍රයෙන් ඉඩ දෙන්න" සක්‍රීය කර ආපසු එන්න	فعّل "السماح من هذا المصدر" ثم ارجع
 Turn on the ad blocker in Settings first	Activa primero el bloqueador de anuncios en Ajustes	पहले सेटिंग में विज्ञापन अवरोधक चालू करें	පළමුව සැකසුම් තුළ දැන්වීම් අවහිරකය සක්‍රිය කරන්න	فعّل مانع الإعلانات في الإعدادات أولاً
 Unknown size	Tamaño desconocido	अज्ञात आकार	ප්‍රමාණය නොදනී	حجم غير معروف
-Update	Actualizar	अपडेट करें	යාවත්කාලීන කරන්න	تحديث
+Unlock	Desbloquear	अनलॉक करें	අගුළු හරින්න	فتح القفل
+Up to date	Actualizado	अद्यतित	යාවත්කාලීනයි	محدّث
+Update available	Actualización disponible	अपडेट उपलब्ध	යාවත්කාලීනයක් ඇත	يتوفر تحديث
 Update filters	Actualizar filtros	फ़िल्टर अपडेट करें	පෙරහන් යාවත්කාලීන කරන්න	تحديث عوامل التصفية
+Update now	Actualizar ahora	अभी अपडेट करें	දැන් යාවත්කාලීන කරන්න	حدّث الآن
+Update to {}	Actualizar a {}	{} पर अपडेट करें	{} වෙත යාවත්කාලීන කරන්න	التحديث إلى {}
+Update userscript?	¿Actualizar el script?	स्क्रिप्ट अपडेट करें?	ස්ක්‍රිප්ට් එක යාවත්කාලීන කරන්නද?	تحديث النص؟
+Update when it suits you. Your downloads, bookmarks and settings stay as they are.	Actualiza cuando te convenga. Tus descargas, marcadores y ajustes se conservan.	जब सुविधा हो तब अपडेट करें। आपके डाउनलोड, बुकमार्क और सेटिंग वैसे ही रहेंगे।	ඔබට පහසු වේලාවක යාවත්කාලීන කරන්න. ඔබේ බාගැනීම්, පිටුසන් සහ සැකසුම් එලෙසම පවතී.	حدّث متى يناسبك. تبقى تنزيلاتك وإشاراتك المرجعية وإعداداتك كما هي.
 Updated, but some lists could not be loaded	Actualizado, pero algunas listas no se pudieron cargar	अपडेट हुआ, पर कुछ सूचियाँ लोड नहीं हो सकीं	යාවත්කාලීන කළා, නමුත් සමහර ලැයිස්තු පූරණය කළ නොහැකි විය	تم التحديث، لكن تعذّر تحميل بعض القوائم
 Upload limit (KB/s, 0 = none)	Límite de subida (KB/s, 0 = sin límite)	अपलोड सीमा (KB/s, 0 = कोई नहीं)	උඩුගත සීමාව (KB/s, 0 = නැත)	حد الرفع (KB/s، 0 = بلا حد)
-Use Wi-Fi only by default	Usar solo Wi-Fi por defecto	सामान्यतः केवल Wi-Fi का उपयोग करें	පෙරනිමියෙන් Wi-Fi පමණක් භාවිතා කරන්න	استخدام Wi-Fi فقط افتراضيا
 Use default	Usar la predeterminada	डिफ़ॉल्ट का उपयोग करें	පෙරනිමිය භාවිතා කරන්න	استخدام الافتراضي
+Use this address	Usar esta dirección	यह पता उपयोग करें	මෙම ලිපිනය භාවිත කරන්න	استخدام هذا العنوان
+Use Wi-Fi only by default	Usar solo Wi-Fi por defecto	सामान्यतः केवल Wi-Fi का उपयोग करें	පෙරනිමියෙන් Wi-Fi පමණක් භාවිතා කරන්න	استخدام Wi-Fi فقط افتراضيا
 Used for web pages and downloads. If the proxy fails, nothing is sent directly.	Se usa para páginas web y descargas. Si el proxy falla, no se envía nada directamente.	वेब पेज और डाउनलोड के लिए उपयोग होता है। प्रॉक्सी विफल हो तो कुछ भी सीधे नहीं भेजा जाता।	වෙබ් පිටු සහ බාගැනීම් සඳහා භාවිත වේ. ප්‍රොක්සිය අසාර්ථක වුවහොත් කිසිවක් සෘජුව නොයැවේ.	يُستخدم لصفحات الويب والتنزيلات. إذا تعطل الوكيل فلن يُرسل أي شيء مباشرة.
 User name	Usuario	उपयोगकर्ता नाम	පරිශීලක නම	اسم المستخدم
 User name (optional)	Usuario (opcional)	उपयोगकर्ता नाम (वैकल्पिक)	පරිශීලක නම (විකල්ප)	اسم المستخدم (اختياري)
+Userscripts	Scripts de usuario	यूज़रस्क्रिप्ट	පරිශීලක ස්ක්‍රිප්ට්	نصوص المستخدم
+Userscripts on this page	Scripts en esta página	इस पेज की स्क्रिप्ट	මෙම පිටුවේ ස්ක්‍රිප්ට්	النصوص في هذه الصفحة
 Uses EasyList, EasyPrivacy, uBlock and AdGuard filters. They are updated every three days while you use the browser.	Usa los filtros EasyList, EasyPrivacy, uBlock y AdGuard. Se actualizan cada tres días mientras usas el navegador.	EasyList, EasyPrivacy, uBlock और AdGuard फ़िल्टर का उपयोग करता है। ब्राउज़र इस्तेमाल करने पर ये हर तीन दिन में अपडेट होते हैं।	EasyList, EasyPrivacy, uBlock සහ AdGuard පෙරහන් භාවිත කරයි. ඔබ බ්‍රව්සරය භාවිත කරන විට දින තුනකට වරක් යාවත්කාලීන වේ.	يستخدم عوامل تصفية EasyList وEasyPrivacy وuBlock وAdGuard. تُحدَّث كل ثلاثة أيام أثناء استخدامك للمتصفح.
-Version {} is available	La versión {} está disponible	संस्करण {} उपलब्ध है	{} අනුවාදය ලබා ගත හැක	الإصدار {} متاح
 Video	Vídeo	वीडियो	වීඩියෝ	فيديو
+Video link	Enlace de vídeo	वीडियो लिंक	වීඩියෝ සබැඳිය	رابط الفيديو
 View all	Ver todo	सभी देखें	සියල්ල පෙන්වන්න	عرض الكل
 Waiting	En espera	प्रतीक्षा में	රැඳී සිටී	في الانتظار
-Waiting for Wi-Fi	Esperando Wi-Fi	Wi-Fi की प्रतीक्षा	Wi-Fi තෙක් රැඳී සිටී	في انتظار Wi-Fi
 Waiting for a connection	Esperando conexión	कनेक्शन की प्रतीक्षा	සම්බන්ධතාවක් තෙක් රැඳී සිටී	في انتظار الاتصال
 Waiting for the charger	Esperando el cargador	चार्जर की प्रतीक्षा	ආරෝපකය තෙක් රැඳී සිටී	في انتظار الشاحن
+Waiting for Wi-Fi	Esperando Wi-Fi	Wi-Fi की प्रतीक्षा	Wi-Fi තෙක් රැඳී සිටී	في انتظار Wi-Fi
 Waiting for {}	Esperando hasta {}	{} की प्रतीक्षा	{} තෙක් රැඳී සිටී	في انتظار {}
 Website logins	Accesos a sitios	वेबसाइट लॉगिन	වෙබ් අඩවි පිවිසුම්	تسجيلات دخول المواقع
 What's new	Novedades	नया क्या है	අලුත් දේ	الجديد
 When the file already exists	Si el archivo ya existe	जब फ़ाइल पहले से हो	ගොනුව දැනටමත් ඇති විට	عندما يكون الملف موجودا
 While a torrent downloads, its parts are also uploaded to others, and they can see your IP address.	Mientras se descarga un torrent, también se suben partes a otros, que pueden ver tu dirección IP.	टोरेंट डाउनलोड होते समय उसके हिस्से दूसरों को अपलोड होते हैं और वे आपका IP पता देख सकते हैं।	ටොරන්ට් බාගැනෙන අතර එහි කොටස් අන් අයටත් උඩුගත වේ; ඔවුන්ට ඔබගේ IP ලිපිනය පෙනේ.	أثناء تنزيل التورنت تُرفع أجزاؤه إلى آخرين، ويمكنهم رؤية عنوان IP الخاص بك.
 Wi-Fi only	Solo Wi-Fi	केवल Wi-Fi	Wi-Fi පමණක්	Wi-Fi فقط
+Write	Escribir	लिखें	ලියන්න	كتابة
 Yesterday	Ayer	कल	ඊයේ	أمس
 You have the newest version	Tienes la versión más reciente	आपके पास नवीनतम संस्करण है	ඔබට ඇත්තේ නවතම අනුවාදයයි	لديك أحدث إصدار
+You use a proxy, so the proxy looks up the names and this setting waits.	Usas un proxy, así que el proxy busca los nombres y este ajuste queda en espera.	आप प्रॉक्सी उपयोग कर रहे हैं, इसलिए नाम प्रॉक्सी खोजता है और यह सेटिंग रुकी रहती है।	ඔබ ප්‍රොක්සියක් භාවිත කරයි, එබැවින් නම් සොයන්නේ ප්‍රොක්සියයි; මෙම සැකසුම රැඳී සිටී.	أنت تستخدم وكيلًا، لذا يبحث الوكيل عن الأسماء ويبقى هذا الإعداد معلقًا.
+Your saved logins are locked.	Tus accesos guardados están bloqueados.	आपके सहेजे गए लॉगिन लॉक हैं।	ඔබේ සුරැකි පිවිසුම් අගුළු දමා ඇත.	بيانات الدخول المحفوظة مقفلة.
 {} active	{} activas	{} सक्रिय	{} ක්‍රියාත්මකයි	{} نشط
 {} added	{} añadidos	{} जोड़े गए	{} එක් කරන ලදී	تمت إضافة {}
 {} downloads	{} descargas	{} डाउनलोड	බාගැනීම් {}	{} تنزيلات
@@ -369,4 +470,6 @@ You have the newest version	Tienes la versión más reciente	आपके पा
 {} paused	{} en pausa	{} रुके हुए	{} විරාම කර ඇත	{} متوقف
 {} peers, {} seeds	{} pares, {} semillas	{} पीयर, {} सीड	පීයර් {}, සීඩ් {}	{} أقران، {} مصادر
 {} waiting	{} en espera	{} प्रतीक्षा में	{} රැඳී සිටී	{} في الانتظار
+{} wants to load data from {}.	{} quiere cargar datos de {}.	{} {} से डेटा लाना चाहती है।	{} හට {} වෙතින් දත්ත ගැනීමට අවශ්‍යයි.	يريد {} تحميل بيانات من {}.
 {} wants to open {}. Pages often do this to show ads.	{} quiere abrir {}. Las páginas suelen hacerlo para mostrar anuncios.	{} {} खोलना चाहता है। पेज अक्सर विज्ञापन दिखाने के लिए ऐसा करते हैं।	{} අඩවියට {} විවෘත කිරීමට අවශ්‍යයි. පිටු බොහෝ විට දැන්වීම් පෙන්වීමට මෙය කරයි.	يريد {} فتح {}. غالبًا ما تفعل الصفحات ذلك لعرض الإعلانات.
+{}% of {}	{}% de {}	{1} का {0}%	{1} න් {0}%	{}% من {}

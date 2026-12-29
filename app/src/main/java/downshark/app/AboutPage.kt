@@ -79,10 +79,10 @@ fun AboutPage(activity: MainActivity, close: () -> Unit) {
                             }
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                            TextButton({ activity.updater.check() }, enabled = !activity.updater.checking, contentPadding = PaddingValues(0.dp)) { Text(if (activity.updater.checking) "Checking" else "Check for updates") }
+                            TextButton({ activity.updater.check() }, enabled = !activity.updater.checking, contentPadding = PaddingValues(0.dp)) { Text(if (activity.updater.checking) "Checking" else activity.updater.release?.let { "Update to ${it.version}" } ?: "Check for updates") }
                             TextButton({ licences = true }, contentPadding = PaddingValues(0.dp)) { Text("Licences") }
                         }
-                        SwitchSetting("Check for updates every day", activity.app.settings::autoUpdate)
+                        SwitchSetting("Show new versions automatically", activity.app.settings::autoUpdate)
                         HorizontalDivider()
                         Text("What's new", Modifier.padding(top = 16.dp), style = MaterialTheme.typography.titleLarge)
                     }

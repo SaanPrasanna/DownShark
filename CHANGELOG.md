@@ -7,6 +7,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-29
+
+### Added
+
+- **Files made by a page.** Some sites build the file inside the page itself. DownShark can now save those too, also in private tabs.
+- **Join video and sound.** Give a video link and a sound link and get one video. In the menu under More tools, and in the list of found files.
+- **Hide part of a page.** Tap something on a page to remove it for good on that site. Bring it back in Site settings.
+- **Userscripts.** Install scripts from Greasy Fork, a link or a file, or write your own. You see where a script runs and what it may do before it is installed.
+- **Private DNS.** Cloudflare, Google, Quad9, AdGuard or your own address. Opens sites that are blocked by name, only inside DownShark and without a VPN.
+- **Lock for saved logins.** Protect them with your fingerprint or screen lock. Passwords can now be shown and copied after unlocking.
+
+### Changed
+
+- **Livelier motion.** Pages glide over each other, lists come in row by row, numbers roll, buttons change shape with a small bounce.
+- **Smoother progress bar.** The bar of a running download glides forward evenly, with a soft edge and a thin line.
+- **Update message.** A new version now shows by itself in a sheet at the bottom, with what is new, the download progress and a "Later" button that hides it for a day.
+
+### Fixed
+
+- **Torrent files.** A download from a torrent file could start before the file was ready.
+- **Number addresses.** Typing an address such as 192.168.1.1 opens it instead of searching for it.
+- **Late updates.** A new version could stay unnoticed for a day. The app now looks when you open it, when you come back to it, and every 30 minutes while it is open.
+
 ## [1.7.1] - 2026-12-29
 
 ### Changed

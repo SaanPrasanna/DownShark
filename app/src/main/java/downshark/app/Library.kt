@@ -91,7 +91,7 @@ class Library(context: Context, private val icons: Favicons) : SQLiteOpenHelper(
         changed()
     }
     fun hostsWith(name: String): Set<String> = query("SELECT host FROM site WHERE name=?", name) { it.getString(0) }.toSet()
-    fun clearSites() { writableDatabase.delete("site", null, null); changed() }
+    fun clearSites() { writableDatabase.delete("site", "name<>?", arrayOf(Hidden.NAME)); changed() }
 
     fun login(host: String): Pair<String, String>? {
         var name = host.lowercase()

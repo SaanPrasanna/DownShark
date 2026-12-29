@@ -17,7 +17,6 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
-import java.net.InetAddress
 
 object Bypass {
     private const val FILE = "adsbypasser/adsbypasser.user.js"
@@ -97,7 +96,7 @@ object Bypass {
     private suspend fun fetch(ask: JSONObject, http: Http, agent: String): Pair<Int, String> {
         val url = ask.getString("url")
         val host = url.toHttpUrlOrNull()?.host ?: throw IOException("Not a web address")
-        if (InetAddress.getAllByName(host).any { it.isLoopbackAddress || it.isSiteLocalAddress || it.isLinkLocalAddress || it.isAnyLocalAddress }) throw IOException("Local address")
+        if ((http.resolver ?: okhttp3.Dns.SYSTEM).lookup(host).any { it.isLoopbackAddress || it.isSiteLocalAddress || it.isLinkLocalAddress || it.isAnyLocalAddress }) throw IOException("Local address")
         val given = ask.getJSONObject("headers")
         val headers = given.keys().asSequence().filter { !it.lowercase().let { n -> n == "host" || n == "cookie" || n == "content-length" || n == "authorization" } }.associateWith { given.getString(it) }
         val data = ask.getString("data")

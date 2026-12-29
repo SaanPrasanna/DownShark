@@ -3,7 +3,7 @@ package downshark.engine
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
-@Serializable enum class Kind { FILE, HLS, DASH, TORRENT }
+@Serializable enum class Kind { FILE, HLS, DASH, TORRENT, PAIR }
 
 @Serializable enum class Status { QUEUED, RUNNING, FINISHING, PAUSED, COMPLETED, FAILED,
     SEEDING,
@@ -74,12 +74,15 @@ class Record(
 
     @Transient @Volatile var direct: Mega.Direct? = null
     val sourceUrl get() = direct?.url ?: url
+    val local get() = isLocal(url)
     @Transient var subtitleFiles: List<Pair<String, java.io.File>> = emptyList()
 
 
     val downloaded: Long
         get() = if (kind == Kind.FILE && parts.isNotEmpty()) parts.sumOf { it.done } else streamBytes
 }
+
+fun isLocal(url: String) = url.startsWith("blob:")
 
 data class Snapshot(
     val id: String,

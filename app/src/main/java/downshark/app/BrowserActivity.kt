@@ -66,6 +66,9 @@ abstract class BrowserActivity : ComponentActivity() {
     }
 
     protected val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    val work: CoroutineScope get() = scope
+    var taking by mutableStateOf<Float?>(null)
+    var join by mutableStateOf<JoinRequest?>(null)
     lateinit var tabs: Tabs
     protected var chosen by mutableStateOf<Found?>(null)
     protected var checking by mutableStateOf(false)
@@ -160,6 +163,12 @@ abstract class BrowserActivity : ComponentActivity() {
         app.settings.lastClip = text.hashCode()
         getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("link", text))
     }
+    fun copySecret(text: String) {
+        val clip = ClipData.newPlainText("password", text)
+        clip.description.extras = android.os.PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+        app.settings.lastClip = text.hashCode()
+        getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+    }
     fun shareText(text: String) = startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
     fun toast(text: String) = Toast.makeText(this, t(text), Toast.LENGTH_LONG).show()
 
@@ -175,6 +184,7 @@ abstract class BrowserActivity : ComponentActivity() {
             if (app.settings.skipEditor && found.problem.isEmpty()) androidx.compose.runtime.LaunchedEffect(found) { chosen = null; onStartDownload(NewDownload(found.url, found.fileName, found.kind, found.headers, found.pageUrl, options = app.settings.defaults())) }
             else DownloadDialog(this, found, app.settings.defaults(), { chosen = null }) { new, start -> chosen = null; if (start) onStartDownload(new) else onAddPaused(new) }
         }
+        join?.let { JoinDialog(this, it) { join = null } }
         pageText?.let { PageTextDialog(this, it) { pageText = null } }
         prompts.firstOrNull()?.let { p ->
             fun close(ok: Boolean) { prompts.remove(p); p.answer(ok) }
