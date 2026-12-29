@@ -55,6 +55,7 @@ class DownloadManager(
     private val clock: () -> Long = System::currentTimeMillis,
     initialHold: String = "",
     megaApi: String = Mega.API,
+    private val torrentEngine: suspend () -> Unit = {},
 ) {
     private val serial: CoroutineDispatcher = Dispatchers.Default.limitedParallelism(1)
     private val scope = CoroutineScope(SupervisorJob() + serial)
@@ -79,7 +80,8 @@ class DownloadManager(
         if (usesTorrents) withContext(Dispatchers.IO) { torrents.networkChanged() }
         records.values.filter { it.status == Status.RUNNING && it.kind != Kind.TORRENT }.forEach { stop(it, Status.QUEUED) }
     }
-    suspend fun lookUp(magnet: String): TorrentMeta = withContext(Dispatchers.IO) { usesTorrents = true; torrents.metadata(magnet) }
+    suspend fun lookUp(magnet: String): TorrentMeta = withContext(Dispatchers.IO) { openTorrents(); torrents.metadata(magnet) }
+    private suspend fun openTorrents() { torrentEngine(); usesTorrents = true }
 
     @Volatile var maxActive = 3
         set(value) { field = value.coerceIn(1, 10); act {} }
@@ -161,7 +163,7 @@ class DownloadManager(
         rec.torrentFiles = files
     }
 
-    suspend fun torrentMeta(id: String): TorrentMeta? = withContext(Dispatchers.IO) { File(work(id), "meta.torrent").takeIf { it.exists() }?.let { runCatching { Torrents.parse(it.readBytes()) }.getOrNull() } }
+    suspend fun torrentMeta(id: String): TorrentMeta? = withContext(Dispatchers.IO) { File(work(id), "meta.torrent").takeIf { it.exists() }?.let { runCatching { torrentEngine(); Torrents.parse(it.readBytes()) }.getOrNull() } }
 
     fun resume(id: String) = act {
         records[id]?.let {
@@ -301,8 +303,8 @@ class DownloadManager(
     }
 
     private suspend fun seed(rec: Record, attached: Boolean) {
-        usesTorrents = true
         try {
+            openTorrents()
             withContext(Dispatchers.IO) { torrents.seed(rec, work(rec.id), attached) }
         } catch (e: CancellationException) { throw e } catch (e: Exception) { rec.error = describe(e) }
         rec.status = Status.COMPLETED
@@ -327,7 +329,8 @@ class DownloadManager(
                     verify(rec, file)
                     listOf(file)
                 } else if (rec.kind == Kind.TORRENT) {
-                    usesTorrents = true
+                    rec.swarm = Swarm(phase = "Getting the torrent engine")
+                    try { openTorrents() } finally { rec.swarm = null }
                     val files = torrents.run(rec, dir, keep = rec.options.seedPercent > 0)
                     rec.paths = files.map { it.first }
                     files.map { it.second }

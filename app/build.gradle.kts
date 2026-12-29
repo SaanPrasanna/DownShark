@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "downshark.app"
     compileSdk = 36
-    defaultConfig { applicationId = "downshark.app"; minSdk = 29; targetSdk = 34; versionCode = 10; versionName = "1.7.0" }
+    defaultConfig { applicationId = "downshark.app"; minSdk = 29; targetSdk = 34; versionCode = 11; versionName = "1.7.1" }
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -21,8 +21,6 @@ android {
     buildFeatures { compose = true }
 }
 dependencies {
-    implementation("org.libtorrent4j:libtorrent4j-android-arm64:2.1.0-39")
-    implementation("org.libtorrent4j:libtorrent4j-android-x86_64:2.1.0-39")
     implementation(project(":engine"))
     implementation(platform("androidx.compose:compose-bom:2025.05.01"))
     implementation("androidx.compose.material3:material3")

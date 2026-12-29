@@ -33,11 +33,14 @@ fun TorrentDialog(activity: BrowserActivity, request: TorrentRequest, close: () 
     var picked by remember(request) { mutableStateOf(emptySet<Int>()) }
     var sequential by remember(request) { mutableStateOf(false) }
     var share by remember(request) { mutableStateOf(app.settings.seedPercent.takeIf { it > 0 }?.toString().orEmpty()) }
-    LaunchedEffect(request) {
-        if (app.isPrivate) return@LaunchedEffect
+    val missing = !app.isPrivate && !app.torrentEngine.ready
+    var wanted by remember(request) { mutableStateOf(!missing) }
+    LaunchedEffect(request, wanted) {
+        if (app.isPrivate || !wanted) return@LaunchedEffect
         android.util.Log.i("DownShark", "Reading torrent for request ${System.identityHashCode(request)}")
         try {
             meta = withContext(Dispatchers.IO) {
+                app.torrentEngine.prepare()
                 when {
                     request.data != null -> Torrents.parse(request.data)
                     request.url.startsWith("magnet:") -> app.downloads.lookUp(request.url)
@@ -48,7 +51,7 @@ fun TorrentDialog(activity: BrowserActivity, request: TorrentRequest, close: () 
     }
     val m = meta
     AlertDialog(close, {
-        Button({
+        if (missing) Button({ wanted = true }, enabled = !wanted) { Text("Get it") } else Button({
             val file = m?.let { File(activity.cacheDir, "${System.nanoTime()}.torrent").apply { writeBytes(it.data) } }
             activity.onStartDownload(NewDownload(
                 request.url.ifEmpty { "torrent:" + (m?.name ?: "") }, Media.safeName(m?.name ?: request.name).ifEmpty { "torrent" }, Kind.TORRENT, request.headers, request.page,
@@ -61,11 +64,15 @@ fun TorrentDialog(activity: BrowserActivity, request: TorrentRequest, close: () 
         Column {
             when {
                 problem.isNotEmpty() -> Text(problem, color = MaterialTheme.colorScheme.error)
+                missing -> {
+                    Text("Torrents need an extra part of 6 MB. It is downloaded only once.")
+                    if (wanted) LinearProgressIndicator({ app.torrentEngine.progress }, Modifier.fillMaxWidth().padding(top = 12.dp))
+                }
                 m != null -> FileChoice(m.files, picked) { picked = it }
                 app.isPrivate -> Text("All files of this torrent will be downloaded.")
                 else -> { LinearProgressIndicator(Modifier.fillMaxWidth()); Text("Looking for people who share this torrent. You can wait for the file list, or download everything now.", Modifier.padding(top = 8.dp)) }
             }
-            if (problem.isEmpty()) {
+            if (problem.isEmpty() && !missing) {
                 Toggle("Download in order, to watch early", sequential) { sequential = it }
                 Number("Share until % uploaded (empty = stop when finished)", share) { share = it }
             }

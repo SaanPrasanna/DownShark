@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-29
+
+### Changed
+
+- **Much smaller app.** The torrent engine is no longer inside the app. It is a 6 MB download the first time you open a torrent, and only if you want it.
+
 ## [1.7.0] - 2026-12-29
 
 ### Added

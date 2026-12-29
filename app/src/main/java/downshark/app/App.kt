@@ -33,6 +33,7 @@ class App : Application() {
     lateinit var storage: Storage private set
 
     lateinit var downloads: DownloadManager private set
+    lateinit var torrentEngine: TorrentEngine private set
     lateinit var conditions: Conditions private set
     val finisher by lazy { MediaFinisher(this, storage) }
     val isPrivate by lazy { getProcessName().endsWith(":incognito") }
@@ -56,7 +57,8 @@ class App : Application() {
         ads = AdBlocker(this, http, settings)
         if (isPrivate) return
         storage = Storage(this, settings)
-        downloads = DownloadManager(File(filesDir, "downloads"), http, finisher, initialHold = Conditions.reason(this))
+        torrentEngine = TorrentEngine(File(filesDir, "torrent-engine"), http)
+        downloads = DownloadManager(File(filesDir, "downloads"), http, finisher, initialHold = Conditions.reason(this), torrentEngine = torrentEngine::prepare)
         conditions = Conditions(this)
         applySettings()
         watchNetwork()

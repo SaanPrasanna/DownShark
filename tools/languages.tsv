@@ -137,6 +137,8 @@ For sites that ask for a user name and password in a pop-up, such as file hosts.
 Forward	Adelante	आगे	ඉදිරියට	للأمام
 From {}	Desde {}	{} से	{} සිට	من {}
 General settings	Ajustes generales	सामान्य सेटिंग	පොදු සැකසුම්	الإعدادات العامة
+Get it	Descargar	डाउनलोड करें	බාගන්න	تنزيل
+Getting the torrent engine	Obteniendo el motor de torrents	टॉरेंट इंजन लाया जा रहा है	ටොරන්ට් එන්ජිම ලබා ගනිමින්	جارٍ جلب محرك التورنت
 Grab links from site	Extraer enlaces del sitio	साइट से लिंक लें	අඩවියෙන් සබැඳි ගන්න	جلب الروابط من الموقع
 Green	Verde	हरा	කොළ	أخضر
 Grey	Gris	धूसर	අළු	رمادي
@@ -322,6 +324,7 @@ Today	Hoy	आज	අද	اليوم
 Torrent link	Enlace torrent	टोरेंट लिंक	ටොරන්ට් සබැඳිය	رابط تورنت
 Torrent settings	Ajustes de torrent	टोरेंट सेटिंग	ටොරන්ට් සැකසුම්	إعدادات التورنت
 Torrents	Torrents	टोरेंट	ටොරන්ට්	التورنت
+Torrents need an extra part of 6 MB. It is downloaded only once.	Los torrents necesitan un componente adicional de 6 MB. Solo se descarga una vez.	टॉरेंट के लिए 6 MB का एक अतिरिक्त भाग चाहिए। यह केवल एक बार डाउनलोड होता है।	ටොරන්ට් සඳහා 6 MB අමතර කොටසක් අවශ්‍යයි. එය බාගන්නේ එක් වරක් පමණි.	تحتاج ملفات التورنت إلى جزء إضافي بحجم 6 ميغابايت. يُنزَّل مرة واحدة فقط.
 Total speed limit (KB/s, empty = none)	Límite total de velocidad (KB/s, vacío = sin límite)	कुल गति सीमा (KB/s, खाली = कोई नहीं)	මුළු වේග සීමාව (KB/s, හිස් = නැත)	حد السرعة الكلي (KB/s، فارغ = بلا حد)
 Tries per connection problem: {}	Intentos por problema de conexión: {}	कनेक्शन समस्या पर प्रयास: {}	සම්බන්ධතා ගැටලුවකට උත්සාහ: {}	المحاولات لكل مشكلة اتصال: {}
 Trying again in {}	Se reintenta en {}	{} में फिर प्रयास होगा	{} කින් නැවත උත්සාහ කෙරේ	إعادة المحاولة خلال {}
