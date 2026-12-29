@@ -7,6 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-29
+
+### Added
+
+- **Website icons.** History, bookmarks, open tabs and address suggestions show the icon of each site. Sites visited before this version show a coloured letter until you open them again.
+- **Updates.** The app looks for a new version once a day, shows what is new and installs it when you agree. You can also check on the About page, and switch the daily check off there.
+
+### Changed
+
+- **New name.** The app was called FetchDeck before and is now DownShark. Android sees it as a new app: make a backup in FetchDeck, restore it here, then remove FetchDeck. Saved passwords are not part of the backup.
+- **More tools** is the new name of "Other stuffs" in the menu.
+
 ## [1.6.0] - 2026-12-29
 
 ### Added
