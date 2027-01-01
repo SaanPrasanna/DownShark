@@ -1,5 +1,11 @@
 # DownShark
 
+[![Latest release](https://img.shields.io/github/v/release/SaanPrasanna/DownShark?sort=semver)](https://github.com/SaanPrasanna/DownShark/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/SaanPrasanna/DownShark/total)](https://github.com/SaanPrasanna/DownShark/releases)
+[![Build](https://github.com/SaanPrasanna/DownShark/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/SaanPrasanna/DownShark/actions/workflows/build.yml)
+[![Android 10+](https://img.shields.io/badge/Android-10%2B-3ddc84?logo=android&logoColor=white)](https://github.com/SaanPrasanna/DownShark/releases/latest)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
 Free and open-source video downloader and download manager for Android. Its built-in browser finds the video and audio on
 web pages, blocks ads, runs userscripts and skips the waiting pages of link shorteners. It also downloads HLS and DASH streams and torrents.
 
